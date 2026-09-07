@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+*,*::before,*::after{box-sizing:border-box}
+html{font-family:"Inter",sans-serif}
+body{background:#171717;color:#d4d4d4;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#171717}
+::-webkit-scrollbar-thumb{background:#fcd34d;border-radius:9999px}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px}
+
+.glass{background:rgba(38,38,38,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(252,211,77,.12)}
+.grad-text{background:linear-gradient(135deg,#fcd34d 0%,#d4d4d4 50%,#f1f5f9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Asymmetrical Cards */
+.geo-card {border-radius: 1.5rem 0.25rem 1.5rem 0.25rem;}
+
+.grad-border{position:relative;}
+.grad-border::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:linear-gradient(135deg,rgba(252,211,77,0.3),rgba(212,212,212,0.2),rgba(241,245,249,0.1));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;mask-composite:exclude;pointer-events:none;transition:background .3s}
+.grad-border:hover::before{background:linear-gradient(135deg,#fcd34d,#d4d4d4,#a3a3a3)}
+
+.glow-ring{box-shadow:0 0 0 2px #fcd34d,0 0 30px rgba(252,211,77,0.3),0 0 60px rgba(252,211,77,0.1)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#typed-cursor{display:inline-block;color:#fcd34d}
+.section-heading::after{content:"";display:block;width:60px;height:3px;background:linear-gradient(90deg,#fcd34d,#d4d4d4);border-radius:9999px;margin:12px auto 0}
+
+.project-card{transition:transform .3s ease,box-shadow .3s ease}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(252,211,77,.1)}
+
+#mobile-menu{max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .4s ease,opacity .4s ease}
+#mobile-menu.open{max-height:600px;opacity:1;pointer-events:auto}
+.skill-card:hover .skill-icon{filter:drop-shadow(0 0 12px rgba(252,211,77,0.6))}
+
+/* Data Blocks (Skills & Tech) */
+.data-block {
+  display: inline-block; padding: 6px 14px; font-size: .75rem; font-weight: 500;
+  color: #d4d4d4; background: rgba(23, 23, 23, 0.7);
+  border: 1px solid rgba(252,211,77,0.1); border-left: 3px solid #fcd34d;
+  border-radius: 0 6px 6px 0; transition: transform 0.2s, box-shadow 0.2s;
+}
+.data-block:hover { transform: translateX(4px); box-shadow: 0 0 12px rgba(252,211,77,0.2); }
+
+.tech-badge {
+  display: inline-block; padding: 4px 10px; font-size: .65rem; font-weight: 600;
+  color: #d4d4d4; background: rgba(23, 23, 23, 0.7);
+  border: 1px solid rgba(252,211,77,0.1); border-left: 2px solid #a3a3a3;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Geometric Skew Buttons */
+.btn-geo {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 24px; font-size: .8rem; font-weight: 600; text-decoration: none;
+  z-index: 1; transition: color 0.3s;
+}
+.btn-geo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transform: skewX(-15deg); border-radius: 4px; transition: transform 0.3s, background 0.3s;
+}
+.btn-geo-primary { color: #171717; }
+.btn-geo-primary::before { background: linear-gradient(135deg, #fcd34d, #d4d4d4); }
+.btn-geo-primary:hover::before { transform: skewX(-15deg) scale(1.05); box-shadow: 0 0 20px rgba(252,211,77,0.4); }
+
+.btn-geo-secondary { color: #d4d4d4; }
+.btn-geo-secondary::before { background: rgba(252,211,77,0.05); border: 1px solid rgba(252,211,77,0.3); }
+.btn-geo-secondary:hover { color: #fcd34d; }
+.btn-geo-secondary:hover::before { background: rgba(252,211,77,0.15); transform: skewX(-15deg) scale(1.05); }
+
+/* Geometric Timeline */
+.tl-container{position:relative;padding-left:2.5rem}
+.tl-container::before{content:"";position:absolute;left:.65rem;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,#fcd34d,#a3a3a3)}
+.tl-marker {
+  position: absolute; left: -0.1rem; top: 1.2rem; width: 1.6rem; height: 1.6rem;
+  transform: rotate(45deg); display: flex; align-items: center; justify-content: center;
+  border: 2px solid; box-shadow: 0 0 10px currentColor; background: #171717; border-radius: 3px;
+}
+.tl-marker i { transform: rotate(-45deg); font-size: .55rem; }
+.tl-item{position:relative;margin-bottom:2.5rem}
+
+/* Navbar Active State */
+.active-nav {
+  color: #fcd34d !important;
+  text-shadow: 0 0 12px rgba(252, 211, 77, 0.6);
+  border-bottom: 2px solid #fcd34d;
+  padding-bottom: 4px;
+  transition: all 0.3s ease;
+}
+
+.cert-card{transition:transform .25s,box-shadow .25s}
+.cert-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(252,211,77,.08)}
