@@ -22,6 +22,16 @@ export const ui = {
     onThisPage: 'في هذه الصفحة', previous: 'الدرس السابق', next: 'الدرس التالي', ready: 'متاح', soon: 'قريباً',
     player: { play: 'تشغيل', pause: 'إيقاف مؤقت', back: 'خطوة للخلف', next: 'خطوة للأمام', reset: 'إعادة' },
     sections: { idea: 'الفكرة', how: 'كيف تعمل', viz: 'الرسم التفاعلي والكود', complexity: 'التعقيد', when: 'متى تستخدمها', quiz: 'اختبر نفسك', answer: 'أظهر الإجابة' },
+    graph: {
+      queue: 'طابور الأولوية', graphLabel: 'رسم بياني غير موجه بالأضلاع:', node: 'النقطة', distance: 'المسافة', previous: 'السابقة',
+      current: 'النقطة الحالية', checking: 'قيد الفحص', updated: 'مسافة محدثة', finished: 'معتمدة', noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
+      actions: {
+        start: 'نبدأ من النقطة A: مسافتها 0 وبقية النقاط ما لا نهاية.', pop: 'نأخذ أقرب عنصر في الطابور: النقطة {node} بمسافة {value}.',
+        stale: 'المسافة {value} للنقطة {node} قديمة، فنتجاهلها.', check: 'هل الوصول إلى {neighbor} عبر {node} بمسافة {value} أقصر؟',
+        update: 'نعم، نحدّث مسافة {neighbor} إلى {value}.', push: 'نضيف {neighbor} إلى الطابور بمسافة {value}.',
+        done: 'انتهينا. أقصر مسار إلى E: {path}',
+      },
+    },
     sort: {
       comparing: 'مقارنة', swapping: 'تبديل', sorted: 'في مكانه النهائي', comparisons: 'المقارنات', swaps: 'التبديلات',
       noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
@@ -54,6 +64,16 @@ export const ui = {
     onThisPage: 'On this page', previous: 'Previous lesson', next: 'Next lesson', ready: 'Available', soon: 'Coming soon',
     player: { play: 'Play', pause: 'Pause', back: 'Step back', next: 'Step forward', reset: 'Reset' },
     sections: { idea: 'Idea', how: 'How it works', viz: 'Visualization and code', complexity: 'Complexity', when: 'When to use', quiz: 'Check yourself', answer: 'Show answer' },
+    graph: {
+      queue: 'Priority queue', graphLabel: 'Undirected graph with edges:', node: 'Node', distance: 'Distance', previous: 'Previous',
+      current: 'Current node', checking: 'Checking', updated: 'Distance updated', finished: 'Finished', noscript: 'The visualization needs JavaScript.',
+      actions: {
+        start: 'Start at node A: its distance is 0, all others are infinity.', pop: 'Take the closest queue entry: node {node} at distance {value}.',
+        stale: 'Distance {value} for node {node} is outdated, so skip it.', check: 'Is reaching {neighbor} through {node}, at {value}, shorter?',
+        update: 'Yes, update the distance of {neighbor} to {value}.', push: 'Add {neighbor} to the queue with distance {value}.',
+        done: 'Done. Shortest path to E: {path}',
+      },
+    },
     sort: {
       comparing: 'Comparing', swapping: 'Swapping', sorted: 'In final place', comparisons: 'Comparisons', swaps: 'Swaps',
       noscript: 'The visualization needs JavaScript.',

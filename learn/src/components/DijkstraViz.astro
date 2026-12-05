@@ -1,0 +1,106 @@
+---
+import Player from './Player.astro';
+import CodePanel from './CodePanel.astro';
+import { ui } from '../i18n/ui';
+import type { Edge } from '../lib/algorithms/dijkstra';
+import type { Lang } from '../lib/parse';
+
+const { lang, code, edges } = Astro.props as { lang: Lang; code: string; edges: Edge[] };
+const t = ui[lang].graph;
+const at: Record<string, [number, number]> = { A: [40, 150], B: [180, 45], C: [180, 255], D: [360, 75], E: [455, 235] };
+const nodes = Object.keys(at);
+---
+<div id="dijkstra" class="viz" data-edges={JSON.stringify(edges)} data-text={JSON.stringify(t)}>
+  <div class="window stage">
+    <div class="window-bar"><span class="counters">{t.queue}</span><span class="queue" dir="ltr"></span></div>
+    <svg class="graph" viewBox="0 0 500 300" role="img" aria-label={`${t.graphLabel} ${edges.map(([a, b, w]) => `${a}-${b} ${w}`).join(', ')}`}>
+      {edges.map(([a, b, w]) => {
+        const x = (at[a][0] + at[b][0]) / 2;
+        const y = (at[a][1] + at[b][1]) / 2;
+        return (
+          <g data-edge={`${a}${b}`}>
+            <line x1={at[a][0]} y1={at[a][1]} x2={at[b][0]} y2={at[b][1]} />
+            <rect x={x - 13} y={y - 13} width="26" height="26" rx="6" />
+            <text x={x} y={y}>{w}</text>
+          </g>
+        );
+      })}
+      {nodes.map((name) => (
+        <g data-node={name}>
+          <circle cx={at[name][0]} cy={at[name][1]} r="25" />
+          <text x={at[name][0]} y={at[name][1]}>{name}</text>
+          <text class="mark" x={at[name][0]} y={at[name][1] - 36}></text>
+        </g>
+      ))}
+    </svg>
+    <table class="distances">
+      <thead><tr><th scope="col">{t.node}</th>{nodes.map((n) => <th scope="col">{n}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row">{t.distance}</th>{nodes.map((n) => <td data-dist={n}>∞</td>)}</tr>
+        <tr><th scope="row">{t.previous}</th>{nodes.map((n) => <td data-prev={n}>–</td>)}</tr>
+      </tbody>
+    </table>
+    <ul class="legend">
+      <li><span class="key current">●</span> {t.current}</li>
+      <li><span class="key compare">?</span> {t.checking}</li>
+      <li><span class="key swap">↓</span> {t.updated}</li>
+      <li><span class="key sorted">✓</span> {t.finished}</li>
+    </ul>
+    <p class="status" aria-live="polite"></p>
+    <Player lang={lang} />
+  </div>
+  <noscript><p>{t.noscript}</p></noscript>
+  <CodePanel code={code} filename="dijkstra.py" />
+</div>
+
+<script>
+  import { dijkstraSteps, undirected, type Edge } from '../lib/algorithms/dijkstra';
+  import { createPlayer } from '../lib/player';
+
+  const root = document.getElementById('dijkstra');
+  if (root) {
+    const edges: Edge[] = JSON.parse(root.dataset.edges!);
+    const text = JSON.parse(root.dataset.text!);
+    const steps = dijkstraSteps(undirected(edges), 'A', 'E');
+    const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
+    const lines = all<HTMLElement>('[data-line]');
+    const show = (n: number) => (n === Infinity ? '∞' : String(n));
+
+    createPlayer(root, steps.length, (index) => {
+      const step = steps[index];
+      const updating = step.action === 'update' || step.action === 'push';
+
+      all<SVGGElement>('[data-node]').forEach((group) => {
+        const name = group.dataset.node!;
+        let state = step.finished.includes(name) ? 'sorted' : '';
+        if (name === step.node) state = 'current';
+        if (name === step.neighbor) state = updating ? 'swap' : 'compare';
+        if (step.path.includes(name)) state = 'sorted path';
+        group.setAttribute('class', state);
+        group.querySelector('.mark')!.textContent =
+          name === step.neighbor ? (updating ? '↓' : '?') : name === step.node ? '●' : step.finished.includes(name) ? '✓' : '';
+      });
+      all<SVGGElement>('[data-edge]').forEach((group) => {
+        const [a, b] = group.dataset.edge!;
+        const active = [a, b].includes(step.node!) && [a, b].includes(step.neighbor!);
+        const onPath = step.path.some((n, i) => (n === a && step.path[i + 1] === b) || (n === b && step.path[i + 1] === a));
+        group.setAttribute('class', onPath ? 'path' : active ? (updating ? 'swap' : 'compare') : '');
+      });
+      all<HTMLElement>('[data-dist]').forEach((cell) => {
+        cell.textContent = show(step.dist[cell.dataset.dist!]);
+        cell.className = updating && cell.dataset.dist === step.neighbor ? 'changed' : '';
+      });
+      all<HTMLElement>('[data-prev]').forEach((cell) => (cell.textContent = step.prev[cell.dataset.prev!] ?? '–'));
+      root.querySelector('.queue')!.textContent = step.queue.length ? step.queue.map(([d, n]) => `(${d}, ${n})`).join(' ') : '[ ]';
+      lines.forEach((line) => line.classList.toggle('current', Number(line.dataset.line) === step.line));
+
+      // isolate latin names and numbers so they keep their order in right-to-left text
+      const iso = (value: string) => `⁦${value}⁩`;
+      root.querySelector('.status')!.textContent = text.actions[step.action]
+        .replace('{node}', iso(step.node ?? ''))
+        .replace('{neighbor}', iso(step.neighbor ?? ''))
+        .replace('{value}', iso(String(step.value ?? '')))
+        .replace('{path}', iso(step.path.join(' → ')));
+    }, 1100);
+  }
+</script>

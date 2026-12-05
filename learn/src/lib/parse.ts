@@ -54,3 +54,12 @@ export function parseFullLesson(source: string, lang: Lang): Lesson {
 
   return { ...parseLesson(body, lang), steps, complexity, when: inline(label.when), quiz, code: code[1] };
 }
+
+/** Reads "A-B 4, A-C 2, ..." from the lesson's Visualization section. */
+export function parseEdges(source: string): [string, string, number][] {
+  const edges = [...source.matchAll(/\b([A-Z])-([A-Z]) (\d+)/g)].map(
+    (m): [string, string, number] => [m[1], m[2], Number(m[3])],
+  );
+  if (!edges.length) throw new Error('Lesson has no graph edges');
+  return edges;
+}

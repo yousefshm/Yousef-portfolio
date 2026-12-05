@@ -171,3 +171,23 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .t-number { color: #c4b5fd; }
 .t-string { color: #6ee7b7; }
 .t-comment { color: #a3a3a3; }
+
+/* Graph view */
+.graph { display: block; width: 100%; direction: ltr; }
+.graph line { stroke: var(--muted); stroke-width: 2; }
+.graph rect { fill: var(--bg); }
+.graph text { fill: var(--text); font-size: 20px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.graph circle { fill: var(--surface); stroke: var(--muted); stroke-width: 3; }
+.graph .current circle { stroke: var(--text); stroke-width: 6; }
+.graph .compare circle { stroke: var(--compare); stroke-width: 6; stroke-dasharray: 8 5; }
+.graph .swap circle { stroke: var(--swap); stroke-width: 6; }
+.graph .sorted circle { stroke: var(--sorted); }
+.graph .path circle { stroke-width: 7; }
+.graph .compare line { stroke: var(--compare); stroke-width: 5; stroke-dasharray: 8 5; }
+.graph .swap line { stroke: var(--swap); stroke-width: 6; }
+.graph .path line { stroke: var(--sorted); stroke-width: 7; }
+.queue { font-size: 0.85rem; font-weight: 600; }
+.distances { width: calc(100% - 1rem); margin: 0.5rem; border-collapse: collapse; text-align: center; font-size: 0.875rem; }
+.distances :is(th, td) { border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); padding: 0.25rem; }
+.distances td.changed { outline: 3px double var(--swap); outline-offset: -4px; font-weight: 700; }
+.key.current { background: var(--text); }

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import BubbleSortViz from '../../../components/BubbleSortViz.astro';
+import DijkstraViz from '../../../components/DijkstraViz.astro';
 import Inline from '../../../components/Inline.astro';
 import Section from '../../../components/Section.astro';
 import Sidebar from '../../../components/Sidebar.astro';
@@ -62,7 +63,8 @@ const number = (id: string) => toc.findIndex((item) => item.id === id) + 1;
             <ol class="steps">{full.steps.map((step) => <li><Inline text={step} /></li>)}</ol>
           </Section>
           <Section id="viz" number={number('viz')} title={s.viz}>
-            <BubbleSortViz lang={lang} code={full.code} />
+            {lesson.slug === 'bubble-sort' && <BubbleSortViz lang={lang} code={full.code} />}
+            {lesson.slug === 'dijkstra' && <DijkstraViz lang={lang} code={full.code} edges={full.edges} />}
           </Section>
           <Section id="complexity" number={number('complexity')} title={s.complexity}>
             <p><Inline text={full.complexity} /></p>
