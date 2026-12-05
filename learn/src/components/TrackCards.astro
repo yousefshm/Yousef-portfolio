@@ -1,0 +1,23 @@
+---
+import { ui } from '../i18n/ui';
+import { trackMap, tracks } from '../lib/lessons';
+import { href } from '../lib/url';
+import type { Lang } from '../lib/parse';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const cards = tracks.map((track) => trackMap(lang, track.id));
+---
+<ol class="cards">
+  {cards.map(({ track, published, total }, i) => (
+    <li class={`card${published ? '' : ' muted'}`}>
+      <div class="card-top">
+        <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        {!published && <span class="tag">{t.preparing}</span>}
+      </div>
+      <h3>{published ? <a href={href(lang, `${track.id}/`)}>{track.title[lang]}</a> : track.title[lang]}</h3>
+      <p>{track.description[lang]}</p>
+      <p class="meta">{t.progress.replace('{n}', String(published)).replace('{total}', String(total))}</p>
+    </li>
+  ))}
+</ol>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { LANGS, ui } from '../i18n/ui';
 import { href } from '../lib/url';
+import { trackMap, tracks } from '../lib/lessons';
 import type { Lang } from '../lib/parse';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 const { lang, path = '', title, description } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const menu = tracks.map((track) => trackMap(lang, track.id));
 const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
 ---
 <!doctype html>
@@ -37,7 +39,19 @@ const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <a class="brand" href={href(lang)}>{t.siteName}</a>
-      <nav>
+      <nav aria-label={t.menu}>
+        <details class="tracks-menu">
+          <summary>{t.tracks}</summary>
+          <ul>
+            {menu.map(({ track, published }) => (
+              <li>
+                {published
+                  ? <a href={href(lang, `${track.id}/`)}>{track.title[lang]}</a>
+                  : <span>{track.title[lang]} <small>{t.preparing}</small></span>}
+              </li>
+            ))}
+          </ul>
+        </details>
         <a href="/">{t.portfolio}</a>
         <a href={href(other, path)} lang={other} hreflang={other}>{t.switchTo}</a>
         <button id="theme" type="button" aria-label={t.theme}>◐</button>
@@ -45,6 +59,17 @@ const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
     </header>
     <main id="main"><slot /></main>
     <script>
+      // close the tracks menu on outside click or Escape
+      const tracksMenu = document.querySelector<HTMLDetailsElement>('.tracks-menu');
+      document.addEventListener('click', (event) => {
+        if (tracksMenu?.open && !tracksMenu.contains(event.target as Node)) tracksMenu.open = false;
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && tracksMenu?.open) {
+          tracksMenu.open = false;
+          tracksMenu.querySelector('summary')?.focus();
+        }
+      });
       document.getElementById('theme')?.addEventListener('click', () => {
         const root = document.documentElement;
         const light = root.dataset.theme !== 'light';

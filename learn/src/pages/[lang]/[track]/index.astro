@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TrackMap from '../../../components/TrackMap.astro';
+import { LANGS, ui } from '../../../i18n/ui';
+import { trackMap, tracks } from '../../../lib/lessons';
+import { href } from '../../../lib/url';
+import type { Lang } from '../../../lib/parse';
+
+// a track gets its own page once it has a published lesson
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    tracks
+      .filter((track) => trackMap(lang, track.id).published > 0)
+      .map((track) => ({ params: { lang, track: track.id } })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const { track, published, total } = trackMap(lang, Astro.params.track!);
+---
+<Base lang={lang} path={`${track.id}/`} title={`${track.title[lang]} | ${t.siteName}`} description={track.description[lang]}>
+  <header class="hero">
+    <p class="crumbs"><a href={`${href(lang)}#tracks`}>{t.tracks}</a> / {track.title[lang]}</p>
+    <h1>{track.title[lang]}</h1>
+    <p class="lead">{track.description[lang]}</p>
+    <p class="meta">{t.progress.replace('{n}', String(published)).replace('{total}', String(total))}</p>
+  </header>
+  <section class="panel" aria-labelledby="map-title">
+    <h2 id="map-title">{t.trackMap}</h2>
+    <TrackMap lang={lang} trackId={track.id} />
+  </section>
+</Base>

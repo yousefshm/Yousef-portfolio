@@ -6,4 +6,4 @@ import type { Lang } from '../../../lib/parse';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 ---
-<Redirect to={`${href(Astro.params.lang as Lang)}#lessons`} />
+<Redirect to={`${href(Astro.params.lang as Lang)}#tracks`} />

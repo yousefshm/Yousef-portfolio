@@ -5,6 +5,7 @@
 
 - id: algorithms
   title: { ar: الخوارزميات وهياكل البيانات, en: Algorithms and Data Structures }
+  description: { ar: "كيف ترتب البيانات وتبحث فيها وتنظمها بكفاءة، من الترتيب إلى الرسوم البيانية.", en: "How to sort, search and organize data efficiently, from sorting to graphs." }
   units:
     - id: basics
       title: { ar: الأساسيات, en: Basics }
@@ -37,6 +38,7 @@
 
 - id: data-engineering
   title: { ar: هندسة البيانات, en: Data Engineering }
+  description: { ar: "كيف تنقل البيانات وتنظفها وتنمذجها حتى تصبح جاهزة للتحليل.", en: "How data is moved, cleaned and modeled until it is ready for analysis." }
   units:
     - id: basics
       title: { ar: الأساسيات, en: Basics }
@@ -60,6 +62,7 @@
 
 - id: sql
   title: { ar: SQL وقواعد البيانات, en: SQL and Databases }
+  description: { ar: "الاستعلامات وتصميم قواعد البيانات وأداؤها.", en: "Queries, database design and performance." }
   units:
     - id: queries
       title: { ar: الاستعلامات, en: Queries }
@@ -80,6 +83,7 @@
 
 - id: python
   title: { ar: Python للبيانات, en: Python for Data }
+  description: { ar: "أدوات Python الأساسية للتعامل مع البيانات.", en: "The core Python tools for working with data." }
   units:
     - id: basics
       title: { ar: الأساسيات, en: Basics }
@@ -93,6 +97,7 @@
 
 - id: system-design
   title: { ar: تصميم الأنظمة, en: System Design }
+  description: { ar: "المفاهيم التي تبنى عليها الأنظمة الكبيرة.", en: "The ideas large systems are built on." }
   units:
     - id: basics
       title: { ar: الأساسيات, en: Basics }

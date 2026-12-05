@@ -15,11 +15,11 @@ Find the shortest distance from a start node to all others in a graph with non-n
 
 ## Complexity
 
-with a priority queue O((V + E) log V), space O(V + E).
+With a priority queue O((V + E) log V), space O(V + E).
 
 ## When to use
 
-network and road routing. Not with negative weights (use Bellman-Ford). With a single target and a good distance estimate, A* usually explores fewer nodes.
+Network and road routing. Not with negative weights (use Bellman-Ford). With a single target and a good distance estimate, A* usually explores fewer nodes.
 
 ## Check yourself
 

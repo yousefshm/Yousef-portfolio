@@ -18,11 +18,11 @@ ELT loads raw data first and transforms it inside the warehouse.
 
 ## When to use
 
-when data must be cleaned and validated before it reaches its destination, or sensitive fields must be masked before storage. Prefer ELT when your warehouse can store raw data and transform it itself, and you want to keep the original for reprocessing later.
+When data must be cleaned and validated before it reaches its destination, or sensitive fields must be masked before storage. Prefer ELT when your warehouse can store raw data and transform it itself, and you want to keep the original for reprocessing later.
 
 ## Complexity
 
-this example is roughly linear, O(n), but keeps rows in memory. Large data is processed in batches.
+This example is roughly linear, O(n), but keeps rows in memory. Large data is processed in batches.
 
 ## Check yourself
 

@@ -13,7 +13,7 @@ export interface CurriculumLesson {
   title?: Text;
 }
 export interface Unit { id: string; title: Text; lessons: CurriculumLesson[] }
-export interface Track { id: string; title: Text; units: Unit[] }
+export interface Track { id: string; title: Text; description: Text; units: Unit[] }
 export interface Placed { track: Track; unit: Unit; lesson: CurriculumLesson }
 
 /** Parses content/curriculum.yaml and checks that it is consistent. */
@@ -21,6 +21,11 @@ export function parseCurriculum(text: string): Track[] {
   const tracks = parse(text) as Track[];
   const all = placeAll(tracks);
   const ids = new Set<string>();
+  for (const track of tracks) {
+    if (!(track.title?.ar && track.title?.en && track.description?.ar && track.description?.en)) {
+      throw new Error(`Track needs ar and en title and description: ${track.id}`);
+    }
+  }
   for (const { track, lesson } of all) {
     if (ids.has(lesson.id)) throw new Error(`Duplicate lesson id: ${lesson.id}`);
     ids.add(lesson.id);

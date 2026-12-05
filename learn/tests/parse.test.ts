@@ -21,7 +21,7 @@ test('a missing required section is an error', () => {
 
 test('the curriculum rejects duplicate ids and unknown prerequisites', () => {
   const lesson = (id: string, extra = '') => `{ id: ${id}, status: published, level: beginner${extra} }`;
-  const yaml = (lessons: string) => `- id: t\n  title: { ar: a, en: b }\n  units:\n    - id: u\n      title: { ar: a, en: b }\n      lessons: [${lessons}]\n`;
+  const yaml = (lessons: string) => `- id: t\n  title: { ar: a, en: b }\n  description: { ar: a, en: b }\n  units:\n    - id: u\n      title: { ar: a, en: b }\n      lessons: [${lessons}]\n`;
   assert.throws(() => parseCurriculum(yaml(`${lesson('a')}, ${lesson('a')}`)));
   assert.throws(() => parseCurriculum(yaml(lesson('a', ', prerequisites: [missing]'))));
   assert.equal(parseCurriculum(yaml(lesson('a'))).length, 1);

@@ -1,8 +1,8 @@
 ---
+import TrackMap from './TrackMap.astro';
 import { ui } from '../i18n/ui';
-import { publishedLessons } from '../lib/lessons';
-import type { Track } from '../lib/curriculum';
 import { href } from '../lib/url';
+import type { Track } from '../lib/curriculum';
 import type { Lang } from '../lib/parse';
 
 interface Props {
@@ -14,16 +14,12 @@ interface Props {
 
 const { lang, track, current, toc = [] } = Astro.props;
 const t = ui[lang];
-const lessons = publishedLessons(lang, track.id);
 ---
 <aside class="sidebar">
   <details class="side-box" open>
     <summary>{track.title[lang]}</summary>
-    <ol>
-      {lessons.map((lesson) => (
-        <li><a href={href(lang, `${track.id}/${lesson.lesson.id}/`)} aria-current={lesson.lesson.id === current ? 'page' : undefined}>{lesson.title}</a></li>
-      ))}
-    </ol>
+    <TrackMap lang={lang} trackId={track.id} current={current} compact />
+    <a class="side-all" href={href(lang, `${track.id}/`)}>{t.trackMap}</a>
   </details>
   {toc.length > 0 && (
     <nav class="side-box toc" aria-label={t.onThisPage}>

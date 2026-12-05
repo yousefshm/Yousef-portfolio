@@ -1,0 +1,45 @@
+---
+import { ui } from '../i18n/ui';
+import { trackMap } from '../lib/lessons';
+import { href } from '../lib/url';
+import type { Lang } from '../lib/parse';
+
+interface Props {
+  lang: Lang;
+  trackId: string;
+  /** compact list for the lesson sidebar */
+  compact?: boolean;
+  current?: string;
+}
+
+const { lang, trackId, compact = false, current } = Astro.props;
+const t = ui[lang];
+const { track, units } = trackMap(lang, trackId);
+const numbered = units.map(({ unit, lessons }, u) => ({
+  unit,
+  lessons: lessons.map((lesson, i) => ({
+    ...lesson,
+    number: units.slice(0, u).reduce((sum, prev) => sum + prev.lessons.length, 0) + i + 1,
+  })),
+}));
+---
+<ol class={compact ? 'unit-list compact' : 'unit-list'}>
+  {numbered.map(({ unit, lessons }) => (
+    <li class="unit">
+      <p class="unit-title">{unit.title[lang]}</p>
+      <ol class="unit-lessons">
+        {lessons.map((lesson) => (
+          <li class={lesson.published ? 'published' : 'planned'}>
+            {!compact && <span class="num" aria-hidden="true">{String(lesson.number).padStart(2, '0')}</span>}
+            {lesson.published
+              ? <a href={href(lang, `${track.id}/${lesson.id}/`)} aria-current={lesson.id === current ? 'page' : undefined}>{lesson.title}</a>
+              : <span>{lesson.title}</span>}
+            {!compact && (
+              <span class="tag">{lesson.published ? t.levels[lesson.level as keyof typeof t.levels] : t.soon}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </li>
+  ))}
+</ol>

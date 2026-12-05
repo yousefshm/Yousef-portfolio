@@ -40,3 +40,28 @@ export function getLesson(trackId: string, lessonId: string, lang: Lang) {
     visualization: read('visualization.md') ?? '',
   };
 }
+
+export interface MapLesson {
+  id: string;
+  title: string;
+  published: boolean;
+  level?: string;
+}
+
+/** One track with all its units and lessons, planned ones included, in learning order. */
+export function trackMap(lang: Lang, trackId: string) {
+  const track = tracks.find((t) => t.id === trackId);
+  if (!track) throw new Error(`Unknown track: ${trackId}`);
+  const units = track.units.map((unit) => ({
+    unit,
+    lessons: unit.lessons.map((lesson): MapLesson => {
+      const published = lesson.status === 'published';
+      const title = published
+        ? parseLessonText(lessonFiles(track.id, lesson.id).read(`${lang}.md`), lang).title
+        : lesson.title![lang];
+      return { id: lesson.id, title, published, level: lesson.level };
+    }),
+  }));
+  const all = units.flatMap((u) => u.lessons);
+  return { track, units, published: all.filter((l) => l.published).length, total: all.length };
+}

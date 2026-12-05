@@ -15,11 +15,11 @@ Compare each pair of neighbors and swap them if they are in the wrong order. Aft
 
 ## Complexity
 
-best O(n) (already sorted, thanks to early exit), average and worst O(n²), extra space O(1). Stable.
+Best O(n) (already sorted, thanks to early exit), average and worst O(n²), extra space O(1). Stable.
 
 ## When to use
 
-learning, or tiny nearly-sorted lists. Not for large data; use the built-in sort.
+Learning, or tiny nearly-sorted lists. Not for large data; use the built-in sort.
 
 ## Check yourself
 

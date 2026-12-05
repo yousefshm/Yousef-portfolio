@@ -46,8 +46,9 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
     <Sidebar lang={lang} track={track} current={id} toc={toc} />
     <article>
       <header class="hero">
-        <p class="crumbs"><a href={`${href(lang)}#lessons`}>{track.title[lang]}</a> / {unit.title[lang]}</p>
+        <p class="crumbs"><a href={href(lang, `${track.id}/`)}>{track.title[lang]}</a> / {unit.title[lang]}</p>
         <h1>{full.title}</h1>
+        <p class="meta"><span class="tag">{t.levels[item.lesson.level as keyof typeof t.levels]}</span></p>
       </header>
 
       <Section id="idea" number={number('idea')} title={s.idea}>

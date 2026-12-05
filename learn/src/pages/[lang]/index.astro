@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LessonList from '../../components/LessonList.astro';
+import TrackCards from '../../components/TrackCards.astro';
 import { LANGS, ui } from '../../i18n/ui';
 import type { Lang } from '../../lib/parse';
 
@@ -13,14 +13,14 @@ const t = ui[lang];
     <h1>{t.homeTitle}</h1>
     <p class="lead">{t.homeIntro}</p>
     <p class="hero-actions">
-      <a class="btn" href="#lessons">{t.home.start}</a>
+      <a class="btn" href="#tracks">{t.home.start}</a>
       <a class="btn secondary" href="#about">{t.home.aboutButton}</a>
     </p>
   </section>
 
-  <section class="home-section" id="lessons" aria-labelledby="lessons-title">
-    <h2 id="lessons-title">{t.lessons}</h2>
-    <LessonList lang={lang} level={3} />
+  <section class="home-section" id="tracks" aria-labelledby="tracks-title">
+    <h2 id="tracks-title">{t.tracks}</h2>
+    <TrackCards lang={lang} />
   </section>
 
   <section class="home-section panel" id="about" aria-labelledby="about-title">
