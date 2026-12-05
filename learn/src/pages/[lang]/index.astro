@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import LessonList from '../../components/LessonList.astro';
+import { LANGS, ui } from '../../i18n/ui';
+import type { Lang } from '../../lib/parse';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+<Base lang={lang} title={`${t.homeTitle} | ${t.siteName}`} description={t.homeIntro}>
+  <section class="home-hero">
+    <h1>{t.homeTitle}</h1>
+    <p class="lead">{t.homeIntro}</p>
+    <p class="hero-actions">
+      <a class="btn" href="#lessons">{t.home.start}</a>
+      <a class="btn secondary" href="#about">{t.home.aboutButton}</a>
+    </p>
+  </section>
+
+  <section class="home-section" id="lessons" aria-labelledby="lessons-title">
+    <h2 id="lessons-title">{t.lessons}</h2>
+    <LessonList lang={lang} level={3} />
+  </section>
+
+  <section class="home-section panel" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">{t.home.aboutTitle}</h2>
+    {t.home.about.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+</Base>

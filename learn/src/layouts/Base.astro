@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { LANGS, ui } from '../i18n/ui';
+import { href } from '../lib/url';
+import type { Lang } from '../lib/parse';
+
+interface Props {
+  lang: Lang;
+  path?: string;
+  title: string;
+  description: string;
+}
+
+const { lang, path = '', title, description } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(lang)} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute('en')} />
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <a class="brand" href={href(lang)}>{t.siteName}</a>
+      <nav>
+        <a href="/">{t.portfolio}</a>
+        <a href={href(other, path)} lang={other} hreflang={other}>{t.switchTo}</a>
+        <button id="theme" type="button" aria-label={t.theme}>◐</button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
+      });
+    </script>
+  </body>
+</html>

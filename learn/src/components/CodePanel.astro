@@ -1,0 +1,15 @@
+---
+import { highlightPython } from '../lib/highlight';
+
+const { code, filename } = Astro.props as { code: string; filename: string };
+---
+<figure class="window code-window" dir="ltr">
+  <figcaption class="window-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="filename">~/learn/{filename}</span>
+    <span class="lang-badge">Python</span>
+  </figcaption>
+  <pre tabindex="0" aria-label="Python"><code>{code.split('\n').map((line, i) => (
+    <span class="line" data-line={i + 1}><span class="no" aria-hidden="true">{i + 1}</span><span class="src">{highlightPython(line).map((t) => <span class={`t-${t.kind}`}>{t.text}</span>)}</span></span>
+  ))}</code></pre>
+</figure>

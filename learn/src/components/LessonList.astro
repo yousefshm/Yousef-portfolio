@@ -1,0 +1,24 @@
+---
+import { getLessons } from '../lib/lessons';
+import { href } from '../lib/url';
+import { ui } from '../i18n/ui';
+import { READY } from '../lib/ready';
+import type { Lang } from '../lib/parse';
+
+const { lang, level = 2 } = Astro.props as { lang: Lang; level?: 2 | 3 };
+const Heading = `h${level}` as 'h2' | 'h3';
+const t = ui[lang];
+const lessons = await getLessons(lang);
+---
+<ol class="cards">
+  {lessons.map((lesson, i) => (
+    <li class="card">
+      <div class="card-top">
+        <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="tag">{READY.includes(lesson.slug) ? t.ready : t.soon}</span>
+      </div>
+      <Heading><a href={href(lang, `lessons/${lesson.slug}/`)}>{lesson.title}</a></Heading>
+      <p>{lesson.idea}</p>
+    </li>
+  ))}
+</ol>

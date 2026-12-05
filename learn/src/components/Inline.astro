@@ -1,0 +1,5 @@
+---
+// renders `backticked` words from lesson text as code
+const { text } = Astro.props as { text: string };
+---
+{text.split('`').map((part, i) => (i % 2 ? <code>{part}</code> : part))}

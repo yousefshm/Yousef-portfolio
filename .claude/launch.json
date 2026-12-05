@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5500"],
       "port": 5500
+    },
+    {
+      "name": "learn-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["learn/node_modules/astro/bin/astro.mjs", "dev", "--root", "learn", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

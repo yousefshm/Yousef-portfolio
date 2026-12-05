@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import LessonList from '../../../components/LessonList.astro';
+import { LANGS, ui } from '../../../i18n/ui';
+import type { Lang } from '../../../lib/parse';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+<Base lang={lang} path="lessons/" title={`${t.allLessons} | ${t.siteName}`} description={`${t.allLessons}: ${t.homeIntro}`}>
+  <h1>{t.lessons}</h1>
+  <LessonList lang={lang} />
+</Base>

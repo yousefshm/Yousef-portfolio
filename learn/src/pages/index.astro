@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+import { href } from '../lib/url';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn | اختر اللغة</title>
+    <meta name="description" content="Computer science and data engineering lessons in Arabic and English." />
+    <link rel="canonical" href={new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href} />
+  </head>
+  <body>
+    <main>
+      <h1>Learn</h1>
+      <p><a class="btn" href={href('ar')} lang="ar">العربية</a> <a class="btn" href={href('en')} lang="en">English</a></p>
+    </main>
+  </body>
+</html>

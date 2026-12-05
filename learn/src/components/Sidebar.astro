@@ -1,0 +1,38 @@
+---
+import { ui } from '../i18n/ui';
+import { getLessons } from '../lib/lessons';
+import { href } from '../lib/url';
+import type { Lang } from '../lib/parse';
+
+interface Props {
+  lang: Lang;
+  current: string;
+  toc?: { id: string; title: string }[];
+}
+
+const { lang, current, toc = [] } = Astro.props;
+const t = ui[lang];
+const lessons = await getLessons(lang);
+---
+<aside class="sidebar">
+  <details class="side-box" open>
+    <summary>{t.lessons}</summary>
+    <ol>
+      {lessons.map((lesson) => (
+        <li><a href={href(lang, `lessons/${lesson.slug}/`)} aria-current={lesson.slug === current ? 'page' : undefined}>{lesson.title}</a></li>
+      ))}
+    </ol>
+  </details>
+  {toc.length > 0 && (
+    <nav class="side-box toc" aria-label={t.onThisPage}>
+      <p>{t.onThisPage}</p>
+      <ul>{toc.map((item) => <li><a href={`#${item.id}`}>{item.title}</a></li>)}</ul>
+    </nav>
+  )}
+</aside>
+<script>
+  // the lesson menu starts closed on small screens
+  if (window.matchMedia('(max-width: 60rem)').matches) {
+    document.querySelector('.sidebar details')?.removeAttribute('open');
+  }
+</script>

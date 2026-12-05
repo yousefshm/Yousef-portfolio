@@ -1,0 +1,14 @@
+---
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/parse';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].player;
+---
+<div class="controls">
+  <button type="button" class="primary" data-player="play" data-play={t.play} data-pause={t.pause}>{t.play}</button>
+  <button type="button" data-player="back">{t.back}</button>
+  <button type="button" data-player="next">{t.next}</button>
+  <button type="button" data-player="reset">{t.reset}</button>
+  <span class="counter" data-player="counter" dir="ltr"></span>
+</div>

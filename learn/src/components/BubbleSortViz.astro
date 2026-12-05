@@ -1,0 +1,63 @@
+---
+import Player from './Player.astro';
+import CodePanel from './CodePanel.astro';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/parse';
+
+const { lang, code } = Astro.props as { lang: Lang; code: string };
+const t = ui[lang].sort;
+// input from the "Visualization" section of content/01-bubble-sort.md
+const input = [5, 1, 4, 2, 8];
+---
+<div id="bubble-sort" class="viz" data-input={JSON.stringify(input)} data-text={JSON.stringify(t)}>
+  <div class="window stage">
+  <div class="window-bar"><span class="counters">{t.comparisons}: <strong data-count="comparisons">0</strong></span><span class="counters">{t.swaps}: <strong data-count="swaps">0</strong></span></div>
+  <ol class="bars" dir="ltr">
+    {input.map((value) => (
+      <li><span class="bar" style={`height:${value * 1.25}rem`}></span><span class="value">{value}</span><span class="mark"></span></li>
+    ))}
+  </ol>
+  <ul class="legend">
+    <li><span class="key compare">?</span> {t.comparing}</li>
+    <li><span class="key swap">⇄</span> {t.swapping}</li>
+    <li><span class="key sorted">✓</span> {t.sorted}</li>
+  </ul>
+  <p class="status" aria-live="polite"></p>
+  <Player lang={lang} />
+  </div>
+  <noscript><p>{t.noscript}</p></noscript>
+  <CodePanel code={code} filename="bubble_sort.py" />
+</div>
+
+<script>
+  import { bubbleSortSteps } from '../lib/algorithms/bubbleSort';
+  import { createPlayer } from '../lib/player';
+
+  const root = document.getElementById('bubble-sort');
+  if (root) {
+    const steps = bubbleSortSteps(JSON.parse(root.dataset.input!));
+    const text = JSON.parse(root.dataset.text!);
+    const bars = [...root.querySelectorAll<HTMLElement>('.bars li')];
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
+    const status = root.querySelector<HTMLElement>('.status')!;
+
+    createPlayer(root, steps.length, (index) => {
+      const step = steps[index];
+      bars.forEach((item, i) => {
+        let state = i >= step.sortedFrom ? 'sorted' : '';
+        if (step.active.includes(i)) state = step.action === 'compare' ? 'compare' : 'swap';
+        item.className = state;
+        item.querySelector<HTMLElement>('.bar')!.style.height = `${step.array[i] * 1.25}rem`;
+        item.querySelector('.value')!.textContent = String(step.array[i]);
+        item.querySelector('.mark')!.textContent = { compare: '?', swap: '⇄', sorted: '✓' }[state] ?? '';
+      });
+      lines.forEach((line) => line.classList.toggle('current', Number(line.dataset.line) === step.line));
+      const [a, b] = step.active.map((i) => step.array[i]);
+      // isolate numbers so they keep their order inside right-to-left text
+      const iso = (n: number) => `⁦${n}⁩`;
+      status.textContent = text.actions[step.action].replace('{a}', iso(a)).replace('{b}', iso(b));
+      root.querySelector('[data-count="comparisons"]')!.textContent = String(step.comparisons);
+      root.querySelector('[data-count="swaps"]')!.textContent = String(step.swaps);
+    });
+  }
+</script>
