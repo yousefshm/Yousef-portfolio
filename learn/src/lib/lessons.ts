@@ -1,7 +1,8 @@
 import curriculumText from '../../content/curriculum.yaml?raw';
 import { parseCurriculum, placeAll, type Placed } from './curriculum';
+import { lastCommitDate } from './git';
 import { buildGlossary, termKey } from './glossary';
-import { parseLessonText, type Lang } from './parse';
+import { parseLessonText, readingMinutes, type Lang } from './parse';
 
 // every file in content/<track>/<lesson>/, read as text at build time
 const files = import.meta.glob('../../content/*/*/*', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -57,6 +58,26 @@ export function glossary() {
 /** Glossary anchors for a lesson's key terms, in the order they appear. */
 export function termKeys(trackId: string, lessonId: string) {
   return parseLessonText(lessonFiles(trackId, lessonId).read('en.md'), 'en').terms.map((item) => termKey(item.term));
+}
+
+/** Facts shown under a lesson's title: reading time, last update and prerequisites. */
+export function lessonMeta(trackId: string, lessonId: string, lang: Lang) {
+  const { read } = lessonFiles(trackId, lessonId);
+  const all = placeAll(tracks);
+  const here = all.find((p) => p.lesson.id === lessonId)!;
+  const prerequisites = (here.lesson.prerequisites ?? []).map((id) => {
+    const p = all.find((other) => other.lesson.id === id)!;
+    const published = p.lesson.status === 'published';
+    return {
+      title: published ? parseLessonText(lessonFiles(p.track.id, id).read(`${lang}.md`), lang).title : p.lesson.title![lang],
+      path: published ? `${p.track.id}/${id}/` : null,
+    };
+  });
+  return {
+    minutes: readingMinutes(read(`${lang}.md`)),
+    updated: lastCommitDate(`learn/content/${trackId}/${lessonId}`),
+    prerequisites,
+  };
 }
 
 export interface MapLesson {

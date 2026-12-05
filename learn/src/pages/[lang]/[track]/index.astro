@@ -2,7 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import TrackMap from '../../../components/TrackMap.astro';
 import { LANGS, ui } from '../../../i18n/ui';
-import { trackMap, tracks } from '../../../lib/lessons';
+import { publishedLessons, trackMap, tracks } from '../../../lib/lessons';
+import { AUTHOR } from '../../../lib/site';
 import { href } from '../../../lib/url';
 import type { Lang } from '../../../lib/parse';
 
@@ -18,8 +19,24 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const { track, published, total } = trackMap(lang, Astro.params.track!);
+const url = (p: string) => new URL(href(lang, p), Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: track.title[lang],
+  description: track.description[lang],
+  url: url(`${track.id}/`),
+  inLanguage: lang,
+  isAccessibleForFree: true,
+  provider: { '@type': 'Person', ...AUTHOR },
+  hasPart: publishedLessons(lang, track.id).map((item) => ({
+    '@type': 'LearningResource',
+    name: item.title,
+    url: url(`${track.id}/${item.lesson.id}/`),
+  })),
+};
 ---
-<Base lang={lang} path={`${track.id}/`} title={`${track.title[lang]} | ${t.siteName}`} description={track.description[lang]}>
+<Base lang={lang} path={`${track.id}/`} title={`${track.title[lang]} | ${t.siteName}`} description={track.description[lang]} schema={schema}>
   <header class="hero">
     <p class="crumbs"><a href={`${href(lang)}#tracks`}>{t.tracks}</a> / {track.title[lang]}</p>
     <h1>{track.title[lang]}</h1>

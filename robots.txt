@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://yousef.click/sitemap.xml
+Sitemap: https://yousef.click/learn/sitemap.xml

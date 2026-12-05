@@ -304,3 +304,17 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
   .site-header #theme { order: 1; }
   .site-header nav { order: 2; flex-basis: 100%; margin-inline-start: 0; }
 }
+
+/* Lesson facts, about cards */
+.lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.lesson-meta > span:not(.tag) + span::before { content: '·'; margin-inline-end: 1rem; }
+.prereqs small { font-size: 0.75rem; }
+.about-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; width: 100%; max-width: 56rem; margin-block-start: 1.5rem; text-align: start; }
+.about-cards .card { background: var(--bg); }
+.about-cards h3 { margin: 0 0 0.5rem; }
+.about-cards h4 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+.about-cards p { color: var(--text); }
+.author-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--accent) !important; margin: 0; text-align: start; }
+.certs, .checks { margin: 0; padding-inline-start: 1.25rem; }
+.checks li + li, .certs li + li { margin-block-start: 0.35rem; }
+#about .about-cards p { max-width: none; }

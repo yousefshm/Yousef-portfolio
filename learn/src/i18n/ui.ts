@@ -62,6 +62,23 @@ export const ui = {
       title: 'التحضير للمقابلات', intro: 'مراجعة سريعة لكل درس منشور: الملخص وأسئلة اختبر نفسك. افتح الدرس حين تحتاج التفاصيل.',
       open: 'افتح الدرس', questions: 'أسئلة',
     },
+    author: {
+      title: 'عن الكاتب', role: 'مهندس بيانات ومحلل بيانات في الرياض.', certificates: 'الشهادات', portfolio: 'الموقع الشخصي والسيرة الذاتية',
+    },
+    verify: {
+      title: 'كيف نتحقق من الدقة',
+      points: [
+        'لكل درس اختبار يشغّل كود Python الحقيقي ويتحقق من النتائج المذكورة في الدرس.',
+        'ونختبر الرسم التفاعلي أيضاً: يجب أن تصل خطواته إلى النتائج نفسها.',
+        'تعمل كل الاختبارات تلقائياً قبل كل نشر، وأي نتيجة خاطئة توقف النشر.',
+        'يذكر كل درس مراجعه وتاريخ آخر تحديث له.',
+      ],
+      source: 'الكود والاختبارات على GitHub',
+    },
+    meta: {
+      minutes: (n: number) => (n === 1 ? 'دقيقة قراءة' : n === 2 ? 'دقيقتا قراءة' : n <= 10 ? `${n} دقائق قراءة` : `${n} دقيقة قراءة`),
+      updated: 'آخر تحديث: {date}', prerequisites: 'المتطلبات السابقة',
+    },
     source: 'الكود المصدري على GitHub',
     theme: 'تبديل المظهر',
     portfolio: 'الموقع الشخصي',
@@ -125,6 +142,23 @@ export const ui = {
     interview: {
       title: 'Interview prep', intro: 'A quick review of every published lesson: the summary and the check-yourself questions. Open the lesson when you need the details.',
       open: 'Open lesson', questions: 'Questions',
+    },
+    author: {
+      title: 'About the author', role: 'Data engineer and data analyst in Riyadh.', certificates: 'Certificates', portfolio: 'Portfolio and CV',
+    },
+    verify: {
+      title: 'How accuracy is checked',
+      points: [
+        "Every lesson has a test that runs its real Python code and checks the results stated in the lesson.",
+        'The visualizations are tested too: their steps must reach the same results.',
+        'All tests run automatically before every deploy, and any wrong result stops the deploy.',
+        'Every lesson lists its references and the date it was last updated.',
+      ],
+      source: 'Code and tests on GitHub',
+    },
+    meta: {
+      minutes: (n: number) => `${n} min read`,
+      updated: 'Last updated: {date}', prerequisites: 'Prerequisites',
     },
     source: 'Source code on GitHub',
     theme: 'Toggle theme',

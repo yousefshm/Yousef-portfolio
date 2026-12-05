@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { LANGS, ui } from '../i18n/ui';
 import { href } from '../lib/url';
+import { REPO } from '../lib/site';
 import { trackMap, tracks } from '../lib/lessons';
 import type { Lang } from '../lib/parse';
 
@@ -10,9 +11,13 @@ interface Props {
   path?: string;
   title: string;
   description: string;
+  /** schema.org structured data for this page */
+  schema?: Record<string, unknown>;
 }
 
-const { lang, path = '', title, description } = Astro.props;
+const { lang, path = '', title, description, schema } = Astro.props;
+// "<" is escaped so the JSON can never close the script tag
+const jsonLd = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
 const menu = tracks.map((track) => trackMap(lang, track.id));
@@ -32,6 +37,7 @@ const absolute =(l: Lang) => new URL(href(l, path), Astro.site).href;
     <link rel="canonical" href={absolute(lang)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     <link rel="alternate" hreflang="x-default" href={absolute('en')} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>
       try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
     </script>
@@ -66,7 +72,7 @@ const absolute =(l: Lang) => new URL(href(l, path), Astro.site).href;
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <a href="/">{t.portfolio}</a>
-      <a href="https://github.com/yousefshm/Yousef-portfolio" rel="noopener">{t.source}</a>
+      <a href={REPO} rel="noopener">{t.source}</a>
     </footer>
     <script>
       // close the tracks menu on outside click or Escape

@@ -3,12 +3,23 @@ import Base from '../../layouts/Base.astro';
 import TrackCards from '../../components/TrackCards.astro';
 import { LANGS, ui } from '../../i18n/ui';
 import type { Lang } from '../../lib/parse';
+import { AUTHOR, CERTIFICATES, REPO } from '../../lib/site';
+import { href } from '../../lib/url';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t.siteName,
+  description: t.homeIntro,
+  url: new URL(href(lang), Astro.site).href,
+  inLanguage: lang,
+  author: { '@type': 'Person', ...AUTHOR },
+};
 ---
-<Base lang={lang} title={`${t.homeTitle} | ${t.siteName}`} description={t.homeIntro}>
+<Base lang={lang} title={`${t.homeTitle} | ${t.siteName}`} description={t.homeIntro} schema={schema}>
   <section class="home-hero">
     <h1>{t.homeTitle}</h1>
     <p class="lead">{t.homeIntro}</p>
@@ -26,5 +37,20 @@ const t = ui[lang];
   <section class="home-section panel" id="about" aria-labelledby="about-title">
     <h2 id="about-title">{t.home.aboutTitle}</h2>
     {t.home.about.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="about-cards">
+      <article class="card" aria-labelledby="author-title">
+        <h3 id="author-title">{t.author.title}</h3>
+        <p class="author-name"><bdi lang="en">{AUTHOR.name}</bdi></p>
+        <p>{t.author.role}</p>
+        <h4>{t.author.certificates}</h4>
+        <ul class="certs">{CERTIFICATES.map((name) => <li><bdi lang="en">{name}</bdi></li>)}</ul>
+        <p><a href={AUTHOR.url}>{t.author.portfolio}</a></p>
+      </article>
+      <article class="card" aria-labelledby="verify-title">
+        <h3 id="verify-title">{t.verify.title}</h3>
+        <ul class="checks">{t.verify.points.map((point) => <li>{point}</li>)}</ul>
+        <p><a href={REPO} rel="noopener">{t.verify.source}</a></p>
+      </article>
+    </div>
   </section>
 </Base>

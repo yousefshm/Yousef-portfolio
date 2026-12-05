@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # full history, so each lesson shows the date of its last change
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:

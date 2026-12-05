@@ -83,3 +83,9 @@ export function parseEdges(source: string): [string, string, number][] {
   if (!edges.length) throw new Error('Lesson has no graph edges');
   return edges;
 }
+
+/** Reading time at about 200 words a minute, ignoring the frontmatter and Markdown marks. */
+export function readingMinutes(source: string) {
+  const body = source.replace(/^---[\s\S]*?---/, '').replace(/[#*`[\]()]/g, ' ');
+  return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+}

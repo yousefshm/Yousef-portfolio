@@ -7,7 +7,8 @@ import Inline from '../../../components/Inline.astro';
 import Section from '../../../components/Section.astro';
 import Sidebar from '../../../components/Sidebar.astro';
 import { LANGS, ui } from '../../../i18n/ui';
-import { getLesson, publishedLessons, termKeys } from '../../../lib/lessons';
+import { getLesson, lessonMeta, publishedLessons, termKeys } from '../../../lib/lessons';
+import { AUTHOR, formatDate } from '../../../lib/site';
 import { parseEdges, type Lang } from '../../../lib/parse';
 import { href } from '../../../lib/url';
 
@@ -24,8 +25,26 @@ const id = item.lesson.id;
 const t = ui[lang];
 const s = t.sections;
 const full = getLesson(track.id, id, lang);
-const keys = termKeys(track.id, id);
 const path = `${track.id}/${id}/`;
+const keys = termKeys(track.id, id);
+const meta = lessonMeta(track.id, id, lang);
+const url = (p: string) => new URL(href(lang, p), Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: full.title,
+  description: full.idea,
+  url: url(path),
+  inLanguage: lang,
+  learningResourceType: 'Lesson',
+  educationalLevel: item.lesson.level,
+  timeRequired: `PT${meta.minutes}M`,
+  ...(meta.updated && { dateModified: meta.updated }),
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', ...AUTHOR },
+  isPartOf: { '@type': 'Course', name: track.title[lang], url: url(`${track.id}/`) },
+  citation: full.references.map((ref) => ref.url),
+};
 
 const siblings = publishedLessons(lang, track.id);
 const at = siblings.findIndex((other) => other.lesson.id === id);
@@ -46,14 +65,29 @@ const toc = [
 ];
 const number = (section: string) => toc.findIndex((entry) => entry.id === section) + 1;
 ---
-<Base lang={lang} path={path} title={`${full.title} | ${t.siteName}`} description={full.idea}>
+<Base lang={lang} path={path} title={`${full.title} | ${t.siteName}`} description={full.idea} schema={schema}>
   <div class="with-sidebar">
     <Sidebar lang={lang} track={track} current={id} toc={toc} />
     <article>
       <header class="hero">
         <p class="crumbs"><a href={href(lang, `${track.id}/`)}>{track.title[lang]}</a> / {unit.title[lang]}</p>
         <h1>{full.title}</h1>
-        <p class="meta"><span class="tag">{t.levels[item.lesson.level as keyof typeof t.levels]}</span></p>
+        <p class="meta lesson-meta">
+          <span class="tag">{t.levels[item.lesson.level as keyof typeof t.levels]}</span>
+          <span>{t.meta.minutes(meta.minutes)}</span>
+          {meta.updated && <span>{t.meta.updated.replace('{date}', formatDate(meta.updated, lang))}</span>}
+        </p>
+        {meta.prerequisites.length > 0 && (
+          <p class="meta prereqs">
+            {t.meta.prerequisites}:{' '}
+            {meta.prerequisites.map((need, i) => (
+              <>
+                {i > 0 && (lang === 'ar' ? '، ' : ', ')}
+                {need.path ? <a href={href(lang, need.path)}>{need.title}</a> : <span>{need.title} <small>({t.soon})</small></span>}
+              </>
+            ))}
+          </p>
+        )}
       </header>
 
       <Section id="summary" number={number('summary')} title={s.summary}>
