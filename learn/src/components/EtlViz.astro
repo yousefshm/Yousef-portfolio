@@ -1,0 +1,80 @@
+---
+import Player from './Player.astro';
+import CodePanel from './CodePanel.astro';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/parse';
+
+const { lang, code } = Astro.props as { lang: Lang; code: string };
+const t = ui[lang].etl;
+---
+<div id="etl" class="viz stacked" data-code={code} data-text={JSON.stringify(t)}>
+  <div class="window stage">
+    <div class="window-bar">
+      <span class="counters">{t.loaded}: <strong data-count="loaded">0</strong></span>
+      <span class="counters">{t.merged}: <strong data-count="merged">0</strong></span>
+      <span class="counters">{t.rejected}: <strong data-count="rejected">0</strong></span>
+      <span class="counters">{t.runs}: <strong data-count="runs">0</strong></span>
+    </div>
+    <div class="pipeline">
+      <div class="column"><h3>Extract</h3><p>{t.raw}</p><ul data-list="raw"></ul></div>
+      <div class="column"><h3>Transform</h3><p>{t.clean}</p><ul data-list="clean"></ul></div>
+      <div class="column"><h3>Load</h3><p>{t.table}</p><ul data-list="table"></ul></div>
+    </div>
+    <div class="column rejects"><p>{t.rejected}</p><ul data-list="rejected"></ul></div>
+    <p class="status" aria-live="polite"></p>
+    <Player lang={lang} />
+    <p class="note">{t.note}</p>
+  </div>
+  <noscript><p>{t.noscript}</p></noscript>
+  <CodePanel code={code} filename="etl.py" />
+</div>
+
+<script>
+  import { etlSteps, readRaw, type Order, type RawRow } from '../lib/algorithms/etl';
+  import { createPlayer } from '../lib/player';
+
+  const root = document.getElementById('etl');
+  if (root) {
+    const code = root.dataset.code!;
+    const text = JSON.parse(root.dataset.text!);
+    const rows = readRaw(code);
+    const steps = etlSteps(code);
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
+    const raw = (row: RawRow) => `${row.order_id},${row.city},${row.amount}`;
+    const order = ([id, city, amount]: Order) => `${id} · ${city} · ${amount}`;
+
+    const fill = (name: string, items: { text: string; label?: string; state?: string }[]) => {
+      const list = root.querySelector(`[data-list="${name}"]`)!;
+      list.replaceChildren(...(items.length ? items : [{ text: text.empty, state: 'empty' }]).map((item) => {
+        const li = document.createElement('li');
+        li.className = item.state ?? '';
+        const value = document.createElement('code');
+        value.textContent = item.text;
+        li.append(item.state === 'empty' ? item.text : value);
+        if (item.label) {
+          const label = document.createElement('small');
+          label.textContent = item.label;
+          li.append(label);
+        }
+        return li;
+      }));
+    };
+
+    createPlayer(root, steps.length, (index) => {
+      const step = steps[index];
+      const marks: Record<string, string> = { waiting: '…', active: '▶', kept: '✓', merged: '⧉', rejected: '✕' };
+      fill('raw', step.extracted ? rows.map((row, i) => ({ text: raw(row), state: step.states[i], label: `${marks[step.states[i]]} ${text.states[step.states[i]]}` })) : []);
+      const loading = step.action === 'load' || step.action === 'reload';
+      fill('clean', step.clean.map((o) => ({ text: order(o), state: loading && o[0] === step.id ? 'active' : '' })));
+      fill('table', step.table.map((o) => ({ text: order(o), state: loading && o[0] === step.id ? 'active' : 'kept' })));
+      fill('rejected', step.rejected.map((r) => ({ text: raw(r.row), state: 'rejected', label: `✕ ${text.reasons[r.reason]}` })));
+      for (const [name, value] of Object.entries({ loaded: step.table.length, merged: step.merged, rejected: step.rejected.length, runs: step.runs })) {
+        root.querySelector(`[data-count="${name}"]`)!.textContent = String(value);
+      }
+      lines.forEach((line) => line.classList.toggle('current', Number(line.dataset.line) === step.line));
+      root.querySelector('.status')!.textContent = text.actions[step.action]
+        .replace('{id}', `⁦${step.id}⁩`)
+        .replace('{reason}', step.reason ? text.reasons[step.reason] : '');
+    }, 1100);
+  }
+</script>

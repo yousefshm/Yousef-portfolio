@@ -23,6 +23,8 @@ export interface Lesson extends LessonText {
   when: string | null;
   quiz: { question: string; answer: string }[];
   code: string;
+  /** optional extra comparison paragraph, e.g. ETL vs ELT */
+  compare: { title: string; text: string } | null;
 }
 
 const LABELS = {
@@ -52,7 +54,10 @@ export function parseFullLesson(source: string, lang: Lang): Lesson {
   });
   if (!steps.length || !complexity || !quiz.length) throw new Error(`Lesson is missing a section (${lang})`);
 
-  return { ...parseLesson(body, lang), steps, complexity, when: inline(label.when), quiz, code: code[1] };
+  const versus = blocks.map((b) => b.match(/^\*\*([^*]*(?:مقابل| vs )[^*]*):\*\*\s*(.+)$/)).find(Boolean);
+  const compare = versus ? { title: versus[1], text: versus[2] } : null;
+
+  return { compare, ...parseLesson(body, lang), steps, complexity, when: inline(label.when), quiz, code: code[1] };
 }
 
 /** Reads "A-B 4, A-C 2, ..." from the lesson's Visualization section. */

@@ -22,6 +22,17 @@ export const ui = {
     onThisPage: 'في هذه الصفحة', previous: 'الدرس السابق', next: 'الدرس التالي', ready: 'متاح', soon: 'قريباً',
     player: { play: 'تشغيل', pause: 'إيقاف مؤقت', back: 'خطوة للخلف', next: 'خطوة للأمام', reset: 'إعادة' },
     sections: { idea: 'الفكرة', how: 'كيف تعمل', viz: 'الرسم التفاعلي والكود', complexity: 'التعقيد', when: 'متى تستخدمها', quiz: 'اختبر نفسك', answer: 'أظهر الإجابة' },
+    etl: {
+      raw: 'الصفوف الخام', clean: 'الصفوف النظيفة', table: 'جدول orders', rejected: 'المرفوضة', merged: 'المكررة المدمجة', loaded: 'المحمّلة', runs: 'مرات التحميل', empty: 'فارغ',
+      note: 'الرسم يحاكي خطوات الكود في المتصفح، ولا يشغّل Python.', noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
+      reasons: { 'missing city': 'المدينة مفقودة', 'invalid amount': 'المبلغ غير صالح' },
+      states: { waiting: 'تنتظر', active: 'قيد المعالجة', kept: 'مقبولة', merged: 'مكررة', rejected: 'مرفوضة' },
+      actions: {
+        start: 'البيانات الخام لم تُقرأ بعد.', extract: 'استخرجنا الصفوف كما هي.', clean: 'نوحّد اسم المدينة في الطلب {id}.',
+        reject: 'نرفض الطلب {id}: {reason}.', keep: 'الطلب {id} صالح، فنضيفه إلى الصفوف النظيفة.', merge: 'الطلب {id} موجود من قبل، فندمجه بالمفتاح نفسه.',
+        load: 'نحمّل الطلب {id} إلى الجدول.', reload: 'نشغّل التحميل مرة ثانية: الطلب {id} يحل محل نفسه.', done: 'انتهينا. عدد صفوف الجدول بقي كما هو بعد التشغيل الثاني.',
+      },
+    },
     graph: {
       queue: 'طابور الأولوية', graphLabel: 'رسم بياني غير موجه بالأضلاع:', node: 'النقطة', distance: 'المسافة', previous: 'السابقة',
       current: 'النقطة الحالية', checking: 'قيد الفحص', updated: 'مسافة محدثة', finished: 'معتمدة', noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
@@ -64,6 +75,17 @@ export const ui = {
     onThisPage: 'On this page', previous: 'Previous lesson', next: 'Next lesson', ready: 'Available', soon: 'Coming soon',
     player: { play: 'Play', pause: 'Pause', back: 'Step back', next: 'Step forward', reset: 'Reset' },
     sections: { idea: 'Idea', how: 'How it works', viz: 'Visualization and code', complexity: 'Complexity', when: 'When to use', quiz: 'Check yourself', answer: 'Show answer' },
+    etl: {
+      raw: 'Raw rows', clean: 'Clean rows', table: 'orders table', rejected: 'Rejected', merged: 'Duplicates merged', loaded: 'Loaded', runs: 'Load runs', empty: 'Empty',
+      note: 'The visualization mimics the steps of the code in your browser; it does not run Python.', noscript: 'The visualization needs JavaScript.',
+      reasons: { 'missing city': 'missing city', 'invalid amount': 'invalid amount' },
+      states: { waiting: 'Waiting', active: 'Processing', kept: 'Accepted', merged: 'Duplicate', rejected: 'Rejected' },
+      actions: {
+        start: 'The raw data has not been read yet.', extract: 'Rows extracted exactly as they are.', clean: 'Normalize the city name of order {id}.',
+        reject: 'Reject order {id}: {reason}.', keep: 'Order {id} is valid, so add it to the clean rows.', merge: 'Order {id} is already there, so it merges under the same key.',
+        load: 'Load order {id} into the table.', reload: 'Run the load a second time: order {id} replaces itself.', done: 'Done. The table has the same number of rows after the second run.',
+      },
+    },
     graph: {
       queue: 'Priority queue', graphLabel: 'Undirected graph with edges:', node: 'Node', distance: 'Distance', previous: 'Previous',
       current: 'Current node', checking: 'Checking', updated: 'Distance updated', finished: 'Finished', noscript: 'The visualization needs JavaScript.',

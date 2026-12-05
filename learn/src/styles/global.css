@@ -191,3 +191,22 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .distances :is(th, td) { border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); padding: 0.25rem; }
 .distances td.changed { outline: 3px double var(--swap); outline-offset: -4px; font-weight: 700; }
 .key.current { background: var(--text); }
+
+/* ETL pipeline */
+.viz.stacked { grid-template-columns: minmax(0, 1fr); }
+.versus { margin-block-start: 1rem; }
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.5rem; padding: 0.5rem; }
+.column { background: var(--surface); border-radius: 0.75rem 0.125rem; padding: 0.5rem; min-width: 0; }
+.column h3 { margin: 0; font-size: 1rem; color: var(--accent); }
+.column p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.column ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.column li { display: grid; padding: 0.35rem 0.5rem; background: var(--bg); border: 2px solid transparent; border-radius: 0.375rem; font-size: 0.8rem; overflow-wrap: anywhere; }
+.column li code { white-space: pre-wrap; text-align: left; }
+.column li small { font-size: 0.75rem; }
+.column li.active { border: 2px dashed var(--compare); }
+.column li.kept { border-color: var(--sorted); }
+.column li.merged { border: 3px double var(--compare); }
+.column li.rejected { border-color: var(--swap); }
+.column li.empty { color: var(--muted); }
+.rejects { margin: 0 0.5rem; }
+.note { margin: 0.5rem 0.75rem 0; font-size: 0.75rem; color: var(--muted); text-align: center; }

@@ -10,6 +10,8 @@
 
 **ETL مقابل ELT:** في ELT تُحمّل البيانات خاماً أولاً ثم تُحوّل داخل مستودع البيانات.
 
+**متى تستخدمها:** حين تحتاج إلى تنظيف البيانات والتحقق منها قبل أن تصل إلى وجهتها، أو إخفاء البيانات الحساسة قبل تخزينها. لا تحتاج إليها إذا كان مستودع بياناتك قادراً على تخزين البيانات الخام وتحويلها بنفسه، وتريد الاحتفاظ بالأصل لإعادة معالجته لاحقاً؛ هنا يكون ELT أنسب.
+
 **التعقيد:** هذا المثال خطي O(n) تقريباً، لكنه يحتفظ بالصفوف في الذاكرة. البيانات الكبيرة تُعالج على دفعات.
 
 **اختبر نفسك:**
@@ -25,6 +27,8 @@
 3. Load: write so that re-running creates no duplicates (idempotency).
 
 **ETL vs ELT:** ELT loads raw data first and transforms it inside the warehouse.
+
+**When to use:** when data must be cleaned and validated before it reaches its destination, or sensitive fields must be masked before storage. Prefer ELT when your warehouse can store raw data and transform it itself, and you want to keep the original for reprocessing later.
 
 **Complexity:** this example is roughly linear, O(n), but keeps rows in memory. Large data is processed in batches.
 

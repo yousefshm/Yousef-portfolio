@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import BubbleSortViz from '../../../components/BubbleSortViz.astro';
 import DijkstraViz from '../../../components/DijkstraViz.astro';
+import EtlViz from '../../../components/EtlViz.astro';
 import Inline from '../../../components/Inline.astro';
 import Section from '../../../components/Section.astro';
 import Sidebar from '../../../components/Sidebar.astro';
@@ -61,10 +62,12 @@ const number = (id: string) => toc.findIndex((item) => item.id === id) + 1;
           </Section>
           <Section id="how" number={number('how')} title={s.how}>
             <ol class="steps">{full.steps.map((step) => <li><Inline text={step} /></li>)}</ol>
+            {full.compare && <p class="callout versus"><strong>{full.compare.title}:</strong> <Inline text={full.compare.text} /></p>}
           </Section>
           <Section id="viz" number={number('viz')} title={s.viz}>
             {lesson.slug === 'bubble-sort' && <BubbleSortViz lang={lang} code={full.code} />}
             {lesson.slug === 'dijkstra' && <DijkstraViz lang={lang} code={full.code} edges={full.edges} />}
+            {lesson.slug === 'etl' && <EtlViz lang={lang} code={full.code} />}
           </Section>
           <Section id="complexity" number={number('complexity')} title={s.complexity}>
             <p><Inline text={full.complexity} /></p>

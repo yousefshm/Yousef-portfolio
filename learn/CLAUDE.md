@@ -3,9 +3,11 @@
 ## Goal
 Bilingual (Arabic + English) static site that explains CS and data engineering
 fundamentals with theory, code and step-by-step interactive visualizations.
+It is a CV project for recruiters, a personal reference, and quick interview prep.
+The approved site plan is `PLAN.md`; follow it and ask before changing it.
 
 ## Stack
-- Astro (static output), Markdown/MDX content collections, TypeScript
+- Astro (static output), Markdown content read at build time, TypeScript
 - No UI framework unless clearly needed; visualizations in SVG + vanilla TS
 - Deploy: GitHub Pages via GitHub Actions, base path `/learn`
 - Check current Astro docs before configuring i18n, content collections and deploy
@@ -16,20 +18,36 @@ fundamentals with theory, code and step-by-step interactive visualizations.
 - Language switcher keeps the reader on the same lesson
 - hreflang + canonical on every page
 
+## Structure
+- Tracks: algorithms, data-engineering, sql, python, system-design;
+  plus Interview prep and Glossary pages built from the lessons.
+- `content/curriculum.yaml` is the only index: tracks, units, lesson order, level,
+  prerequisites, status (`published` or `planned`). Pages read it; never hard-code lesson lists.
+- One folder per lesson: `content/<track>/<lesson>/` with `ar.md`, `en.md`,
+  the Python file, `test_<name>.py`, and optional `visualization.md`.
+- URLs: `/learn/<lang>/<track>/<lesson>/`. Units are not part of URLs.
+
 ## Lesson template (same order for every lesson)
-1. Idea (plain-language analogy)
-2. How it works (steps)
-3. Interactive visualization: play, pause, step forward, step back, reset
-4. Python code, current line highlighted in sync with the visualization
-5. Complexity
-6. When to use / when not to
-7. Check yourself (2-3 questions, answers hidden)
+1. In short: 3-5 simple bullets with complexity (plain W3Schools-like style)
+2. Idea (plain-language analogy)
+3. Key terms (linked to the glossary)
+4. How it works (steps)
+5. Visualization and code. Interactive lessons: play, pause, step forward/back, reset,
+   Python line highlighted in sync. Concept lessons: static diagram or comparison table.
+6. Complexity
+7. When to use / when not to
+8. Common mistakes
+9. Check yourself (2-4 questions, answers hidden)
+10. References (approved by Yousef; never add an unverified source)
 
 ## Content rules
 - Source of truth: files in `content/`. Do not rewrite explanations or change code
   without asking; report suspected errors instead.
+- Claude drafts new lessons in both languages; Yousef reviews and approves before publishing.
+- A lesson is published only when both Arabic and English are complete.
 - Each visualization is generated from a list of steps produced by the algorithm,
-  not hand-animated. Add a test that checks the expected result in each lesson file.
+  not hand-animated. Test the steps against the results stated in the lesson.
+- Each lesson's Python file has a test that runs the real code; it runs in CI before deploy.
 
 ## Quality
 - Mobile first, light/dark, keyboard accessible, respects reduced motion
