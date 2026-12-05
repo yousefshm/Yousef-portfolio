@@ -2,18 +2,29 @@ export type Lang = 'ar' | 'en';
 
 export interface LessonText {
   title: string;
+  /** "In short": the review summary */
+  summary: string[];
   idea: string;
+  terms: { term: string; definition: string }[];
   steps: string[];
   complexity: string;
   when: string | null;
   quiz: { question: string; answer: string }[];
+  mistakes: string[];
+  references: { title: string; url: string }[];
   /** sections outside the template, such as "ETL vs ELT", in file order */
   extras: { title: string; text: string }[];
 }
 
 const LABELS = {
-  ar: { idea: 'الفكرة', steps: 'كيف تعمل', complexity: 'التعقيد', when: 'متى تستخدمها', quiz: 'اختبر نفسك' },
-  en: { idea: 'Idea', steps: 'How it works', complexity: 'Complexity', when: 'When to use', quiz: 'Check yourself' },
+  ar: {
+    summary: 'باختصار', idea: 'الفكرة', terms: 'المصطلحات', steps: 'كيف تعمل', complexity: 'التعقيد',
+    when: 'متى تستخدمها', mistakes: 'أخطاء شائعة', quiz: 'اختبر نفسك', references: 'المراجع',
+  },
+  en: {
+    summary: 'In short', idea: 'Idea', terms: 'Key terms', steps: 'How it works', complexity: 'Complexity',
+    when: 'When to use', mistakes: 'Common mistakes', quiz: 'Check yourself', references: 'References',
+  },
 } as const;
 
 /** Reads one language file (ar.md or en.md) without rewriting any of its text. */
@@ -41,13 +52,27 @@ export function parseLessonText(source: string, lang: Lang): LessonText {
     if (!match) throw new Error(`Bad quiz line (${lang}): ${line}`);
     return { question: match[1], answer: match[2] };
   });
-  if (!title || !idea || !complexity || !steps.length || !quiz.length) {
+  const bullets = (name: string) => lines(name).map((line) => line.replace(/^-\s*/, ''));
+  const summary = bullets(label.summary);
+  const mistakes = bullets(label.mistakes);
+  const terms = lines(label.terms).map((line) => {
+    const match = line.match(/^- \*\*(.+?):\*\*\s*(.+)$/);
+    if (!match) throw new Error(`Bad term line (${lang}): ${line}`);
+    return { term: match[1], definition: match[2] };
+  });
+  const references = lines(label.references).map((line) => {
+    const match = line.match(/^- \[(.+?)\]\((https:\/\/[^)\s]+)\)$/);
+    if (!match) throw new Error(`Bad reference line (${lang}): ${line}`);
+    return { title: match[1], url: match[2] };
+  });
+  const required = [summary, terms, steps, mistakes, quiz, references];
+  if (!title || !idea || !complexity || required.some((list) => !list.length)) {
     throw new Error(`Lesson is missing its title or a required section (${lang})`);
   }
 
   const known: string[] = Object.values(label);
   const extras = sections.filter((s) => !known.includes(s.title));
-  return { title, idea, steps, complexity, when: get(label.when), quiz, extras };
+  return { title, summary, idea, terms, steps, complexity, when: get(label.when), mistakes, quiz, references, extras };
 }
 
 /** Reads "A-B 4, A-C 2, ..." from a lesson's visualization notes. */

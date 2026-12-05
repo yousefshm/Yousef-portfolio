@@ -23,7 +23,7 @@ export const ui = {
     levels: { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' },
     onThisPage: 'في هذه الصفحة', previous: 'الدرس السابق', next: 'الدرس التالي', ready: 'متاح', soon: 'قريباً',
     player: { play: 'تشغيل', pause: 'إيقاف مؤقت', back: 'خطوة للخلف', next: 'خطوة للأمام', reset: 'إعادة' },
-    sections: { idea: 'الفكرة', how: 'كيف تعمل', viz: 'الرسم التفاعلي والكود', complexity: 'التعقيد', when: 'متى تستخدمها', quiz: 'اختبر نفسك', answer: 'أظهر الإجابة' },
+    sections: { summary: 'باختصار', terms: 'المصطلحات', mistakes: 'أخطاء شائعة', references: 'المراجع', idea: 'الفكرة', how: 'كيف تعمل', viz: 'الرسم التفاعلي والكود', complexity: 'التعقيد', when: 'متى تستخدمها', quiz: 'اختبر نفسك', answer: 'أظهر الإجابة' },
     etl: {
       raw: 'الصفوف الخام', clean: 'الصفوف النظيفة', table: 'جدول orders', rejected: 'المرفوضة', merged: 'المكررة المدمجة', loaded: 'المحمّلة', runs: 'مرات التحميل', empty: 'فارغ',
       note: 'الرسم يحاكي خطوات الكود في المتصفح، ولا يشغّل Python.', noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
@@ -78,7 +78,7 @@ export const ui = {
     levels: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
     onThisPage: 'On this page', previous: 'Previous lesson', next: 'Next lesson', ready: 'Available', soon: 'Coming soon',
     player: { play: 'Play', pause: 'Pause', back: 'Step back', next: 'Step forward', reset: 'Reset' },
-    sections: { idea: 'Idea', how: 'How it works', viz: 'Visualization and code', complexity: 'Complexity', when: 'When to use', quiz: 'Check yourself', answer: 'Show answer' },
+    sections: { summary: 'In short', terms: 'Key terms', mistakes: 'Common mistakes', references: 'References', idea: 'Idea', how: 'How it works', viz: 'Visualization and code', complexity: 'Complexity', when: 'When to use', quiz: 'Check yourself', answer: 'Show answer' },
     etl: {
       raw: 'Raw rows', clean: 'Clean rows', table: 'orders table', rejected: 'Rejected', merged: 'Duplicates merged', loaded: 'Loaded', runs: 'Load runs', empty: 'Empty',
       note: 'The visualization mimics the steps of the code in your browser; it does not run Python.', noscript: 'The visualization needs JavaScript.',

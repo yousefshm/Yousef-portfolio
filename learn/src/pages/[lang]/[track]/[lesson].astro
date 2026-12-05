@@ -32,12 +32,16 @@ const previous = siblings[at - 1];
 const next = siblings[at + 1];
 
 const toc = [
+  { id: 'summary', title: s.summary },
   { id: 'idea', title: s.idea },
+  { id: 'terms', title: s.terms },
   { id: 'how', title: s.how },
   { id: 'viz', title: s.viz },
   { id: 'complexity', title: s.complexity },
   ...(full.when ? [{ id: 'when', title: s.when }] : []),
+  { id: 'mistakes', title: s.mistakes },
   { id: 'quiz', title: s.quiz },
+  { id: 'references', title: s.references },
 ];
 const number = (section: string) => toc.findIndex((entry) => entry.id === section) + 1;
 ---
@@ -51,8 +55,18 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
         <p class="meta"><span class="tag">{t.levels[item.lesson.level as keyof typeof t.levels]}</span></p>
       </header>
 
+      <Section id="summary" number={number('summary')} title={s.summary}>
+        <ul class="summary">{full.summary.map((point) => <li><Inline text={point} /></li>)}</ul>
+      </Section>
       <Section id="idea" number={number('idea')} title={s.idea}>
         <p class="callout"><Inline text={full.idea} /></p>
+      </Section>
+      <Section id="terms" number={number('terms')} title={s.terms}>
+        <dl class="terms">
+          {full.terms.map((item) => (
+            <div><dt>{item.term}</dt><dd><Inline text={item.definition} /></dd></div>
+          ))}
+        </dl>
       </Section>
       <Section id="how" number={number('how')} title={s.how}>
         <ol class="steps">{full.steps.map((step) => <li><Inline text={step} /></li>)}</ol>
@@ -71,6 +85,9 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
           <p class="callout"><Inline text={full.when} /></p>
         </Section>
       )}
+      <Section id="mistakes" number={number('mistakes')} title={s.mistakes}>
+        <ul class="mistakes">{full.mistakes.map((item) => <li><Inline text={item} /></li>)}</ul>
+      </Section>
       <Section id="quiz" number={number('quiz')} title={s.quiz}>
         {full.quiz.map((q) => (
           <div class="quiz">
@@ -78,6 +95,11 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
             <details><summary>{s.answer}</summary><p><Inline text={q.answer} /></p></details>
           </div>
         ))}
+      </Section>
+      <Section id="references" number={number('references')} title={s.references}>
+        <ul class="references">
+          {full.references.map((ref) => <li><a href={ref.url} rel="noopener" target="_blank">{ref.title}</a></li>)}
+        </ul>
       </Section>
 
       <nav class="pager">

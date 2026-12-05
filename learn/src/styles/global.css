@@ -249,3 +249,18 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .unit-list.compact .unit-lessons li a[aria-current] { color: var(--text); border-inline-start-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .unit-list.compact .unit-lessons li.planned span { font-size: 0.85rem; opacity: 0.8; }
 .side-all { display: block; margin-block-start: 0.75rem; font-size: 0.85rem; }
+
+/* Lesson template sections */
+.summary { margin: 0; padding: 1rem 1.25rem; padding-inline-start: 2.5rem; background: color-mix(in srgb, var(--accent) 8%, transparent); border-inline-start: 4px solid var(--accent); border-radius: 0.25rem; }
+.summary li + li { margin-block-start: 0.35rem; }
+.terms { margin: 0; display: grid; gap: 0.5rem; }
+.terms > div { background: var(--bg); border-radius: 0.75rem 0.125rem; padding: 0.6rem 1rem; }
+.terms dt { font-weight: 700; color: var(--accent); }
+.terms dd { margin: 0.15rem 0 0; }
+.mistakes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.mistakes li { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.6rem 1rem; background: var(--bg); border-inline-start: 3px solid var(--swap); border-radius: 0.25rem; }
+.mistakes li::before { content: '✕'; color: var(--swap); font-weight: 700; }
+.references { margin: 0; padding-inline-start: 1.25rem; }
+.references li + li { margin-block-start: 0.35rem; }
+.references a::after { content: ' ↗'; font-size: 0.8em; }
+.with-sidebar .toc a { padding-block: 0.25rem; }
