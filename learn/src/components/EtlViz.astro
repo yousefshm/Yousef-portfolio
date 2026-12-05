@@ -4,7 +4,7 @@ import CodePanel from './CodePanel.astro';
 import { ui } from '../i18n/ui';
 import type { Lang } from '../lib/parse';
 
-const { lang, code } = Astro.props as { lang: Lang; code: string };
+const { lang, codeName, code } = Astro.props as { lang: Lang; codeName: string; code: string };
 const t = ui[lang].etl;
 ---
 <div id="etl" class="viz stacked" data-code={code} data-text={JSON.stringify(t)}>
@@ -26,7 +26,7 @@ const t = ui[lang].etl;
     <p class="note">{t.note}</p>
   </div>
   <noscript><p>{t.noscript}</p></noscript>
-  <CodePanel code={code} filename="etl.py" />
+  <CodePanel code={code} filename={codeName} />
 </div>
 
 <script>

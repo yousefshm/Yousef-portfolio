@@ -1,0 +1,88 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BubbleSortViz from '../../../components/BubbleSortViz.astro';
+import DijkstraViz from '../../../components/DijkstraViz.astro';
+import EtlViz from '../../../components/EtlViz.astro';
+import Inline from '../../../components/Inline.astro';
+import Section from '../../../components/Section.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import { LANGS, ui } from '../../../i18n/ui';
+import { getLesson, publishedLessons } from '../../../lib/lessons';
+import { parseEdges, type Lang } from '../../../lib/parse';
+import { href } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    publishedLessons(lang).map((item) => ({ params: { lang, track: item.track.id, lesson: item.lesson.id }, props: { item } })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const { item } = Astro.props;
+const { track, unit } = item;
+const id = item.lesson.id;
+const t = ui[lang];
+const s = t.sections;
+const full = getLesson(track.id, id, lang);
+const path = `${track.id}/${id}/`;
+
+const siblings = publishedLessons(lang, track.id);
+const at = siblings.findIndex((other) => other.lesson.id === id);
+const previous = siblings[at - 1];
+const next = siblings[at + 1];
+
+const toc = [
+  { id: 'idea', title: s.idea },
+  { id: 'how', title: s.how },
+  { id: 'viz', title: s.viz },
+  { id: 'complexity', title: s.complexity },
+  ...(full.when ? [{ id: 'when', title: s.when }] : []),
+  { id: 'quiz', title: s.quiz },
+];
+const number = (section: string) => toc.findIndex((entry) => entry.id === section) + 1;
+---
+<Base lang={lang} path={path} title={`${full.title} | ${t.siteName}`} description={full.idea}>
+  <div class="with-sidebar">
+    <Sidebar lang={lang} track={track} current={id} toc={toc} />
+    <article>
+      <header class="hero">
+        <p class="crumbs"><a href={`${href(lang)}#lessons`}>{track.title[lang]}</a> / {unit.title[lang]}</p>
+        <h1>{full.title}</h1>
+      </header>
+
+      <Section id="idea" number={number('idea')} title={s.idea}>
+        <p class="callout"><Inline text={full.idea} /></p>
+      </Section>
+      <Section id="how" number={number('how')} title={s.how}>
+        <ol class="steps">{full.steps.map((step) => <li><Inline text={step} /></li>)}</ol>
+        {full.extras.map((extra) => <p class="callout versus"><strong>{extra.title}:</strong> <Inline text={extra.text} /></p>)}
+      </Section>
+      <Section id="viz" number={number('viz')} title={s.viz}>
+        {id === 'bubble-sort' && <BubbleSortViz lang={lang} code={full.code} codeName={full.codeName} />}
+        {id === 'dijkstra' && <DijkstraViz lang={lang} code={full.code} codeName={full.codeName} edges={parseEdges(full.visualization)} />}
+        {id === 'etl' && <EtlViz lang={lang} code={full.code} codeName={full.codeName} />}
+      </Section>
+      <Section id="complexity" number={number('complexity')} title={s.complexity}>
+        <p><Inline text={full.complexity} /></p>
+      </Section>
+      {full.when && (
+        <Section id="when" number={number('when')} title={s.when}>
+          <p class="callout"><Inline text={full.when} /></p>
+        </Section>
+      )}
+      <Section id="quiz" number={number('quiz')} title={s.quiz}>
+        {full.quiz.map((q) => (
+          <div class="quiz">
+            <p><Inline text={q.question} /></p>
+            <details><summary>{s.answer}</summary><p><Inline text={q.answer} /></p></details>
+          </div>
+        ))}
+      </Section>
+
+      <nav class="pager">
+        {previous ? <a href={href(lang, `${track.id}/${previous.lesson.id}/`)}><small>{t.previous}</small>{previous.title}</a> : <span />}
+        {next && <a class="forward" href={href(lang, `${track.id}/${next.lesson.id}/`)}><small>{t.next}</small>{next.title}</a>}
+      </nav>
+    </article>
+  </div>
+</Base>

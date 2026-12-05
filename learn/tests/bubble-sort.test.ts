@@ -1,10 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { bubbleSortSteps } from '../src/lib/algorithms/bubbleSort.ts';
-import { parseFullLesson } from '../src/lib/parse.ts';
+import { code } from './files.ts';
 
-const source = readFileSync(new URL('../content/01-bubble-sort.md', import.meta.url), 'utf8');
 
 test('lesson input gives the result stated in the lesson file', () => {
   const last = bubbleSortSteps([5, 1, 4, 2, 8]).at(-1)!;
@@ -14,8 +12,8 @@ test('lesson input gives the result stated in the lesson file', () => {
 });
 
 test('highlighted lines point at the matching Python code', () => {
-  for (const lang of ['ar', 'en'] as const) {
-    const lines = parseFullLesson(source, lang).code.split('\n');
+  {
+    const lines = code('algorithms/bubble-sort', 'bubble_sort.py').split('\n');
     const expected = {
       start: 'arr = list', pass: 'swapped = False', compare: 'if arr[i]', swap: 'arr[i], arr[i + 1] =',
       mark: 'swapped = True', check: 'if not swapped', stop: 'break', done: 'return arr',

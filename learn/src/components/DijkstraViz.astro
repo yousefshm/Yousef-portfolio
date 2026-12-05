@@ -5,7 +5,7 @@ import { ui } from '../i18n/ui';
 import type { Edge } from '../lib/algorithms/dijkstra';
 import type { Lang } from '../lib/parse';
 
-const { lang, code, edges } = Astro.props as { lang: Lang; code: string; edges: Edge[] };
+const { lang, codeName, code, edges } = Astro.props as { lang: Lang; codeName: string; code: string; edges: Edge[] };
 const t = ui[lang].graph;
 const at: Record<string, [number, number]> = { A: [40, 150], B: [180, 45], C: [180, 255], D: [360, 75], E: [455, 235] };
 const nodes = Object.keys(at);
@@ -50,7 +50,7 @@ const nodes = Object.keys(at);
     <Player lang={lang} />
   </div>
   <noscript><p>{t.noscript}</p></noscript>
-  <CodePanel code={code} filename="dijkstra.py" />
+  <CodePanel code={code} filename={codeName} />
 </div>
 
 <script>

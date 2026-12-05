@@ -1,0 +1,103 @@
+# The only index of the site: tracks, units and lessons in learning order.
+# status: published (has a folder in content/<track>/<lesson>/) or planned (title only).
+# level: beginner | intermediate | advanced
+# prerequisites: lesson ids, from any track.
+
+- id: algorithms
+  title: { ar: الخوارزميات وهياكل البيانات, en: Algorithms and Data Structures }
+  units:
+    - id: basics
+      title: { ar: الأساسيات, en: Basics }
+      lessons:
+        - { id: big-o, status: planned, title: { ar: تحليل التعقيد, en: Big O Notation } }
+    - id: sorting
+      title: { ar: الترتيب, en: Sorting }
+      lessons:
+        - { id: bubble-sort, status: published, level: beginner, prerequisites: [big-o] }
+        - { id: merge-sort, status: planned, title: { ar: الترتيب بالدمج, en: Merge Sort } }
+        - { id: quick-sort, status: planned, title: { ar: الترتيب السريع, en: Quick Sort } }
+    - id: searching
+      title: { ar: البحث, en: Searching }
+      lessons:
+        - { id: binary-search, status: planned, title: { ar: البحث الثنائي, en: Binary Search } }
+    - id: data-structures
+      title: { ar: هياكل البيانات, en: Data Structures }
+      lessons:
+        - { id: array-linked-list, status: planned, title: { ar: المصفوفة والقائمة المترابطة, en: Array and Linked List } }
+        - { id: stack-queue, status: planned, title: { ar: المكدس والطابور, en: Stack and Queue } }
+        - { id: hash-table, status: planned, title: { ar: جدول التجزئة, en: Hash Table } }
+        - { id: heap, status: planned, title: { ar: الكومة, en: Heap } }
+    - id: graphs
+      title: { ar: الرسوم البيانية, en: Graphs }
+      lessons:
+        - { id: bfs, status: planned, title: { ar: البحث بالعرض, en: Breadth-First Search } }
+        - { id: dfs, status: planned, title: { ar: البحث بالعمق, en: Depth-First Search } }
+        - { id: dijkstra, status: published, level: intermediate, prerequisites: [heap, bfs] }
+        - { id: a-star, status: planned, title: { ar: خوارزمية A*, en: A* Search } }
+
+- id: data-engineering
+  title: { ar: هندسة البيانات, en: Data Engineering }
+  units:
+    - id: basics
+      title: { ar: الأساسيات, en: Basics }
+      lessons:
+        - { id: oltp-olap, status: planned, title: { ar: OLTP مقابل OLAP, en: OLTP vs OLAP } }
+    - id: pipelines
+      title: { ar: خطوط البيانات, en: Data Pipelines }
+      lessons:
+        - { id: etl, status: published, level: beginner, prerequisites: [] }
+        - { id: batch-streaming, status: planned, title: { ar: Batch مقابل Streaming, en: Batch vs Streaming } }
+        - { id: orchestration, status: planned, title: { ar: تنظيم المهام و DAG, en: Orchestration and DAGs } }
+    - id: modeling
+      title: { ar: النمذجة, en: Data Modeling }
+      lessons:
+        - { id: star-schema, status: planned, title: { ar: مخطط النجمة, en: Star Schema } }
+        - { id: scd, status: planned, title: { ar: الأبعاد بطيئة التغير, en: Slowly Changing Dimensions } }
+    - id: quality
+      title: { ar: الجودة والحوكمة, en: Quality and Governance }
+      lessons:
+        - { id: data-quality, status: planned, title: { ar: فحوص جودة البيانات, en: Data Quality Checks } }
+
+- id: sql
+  title: { ar: SQL وقواعد البيانات, en: SQL and Databases }
+  units:
+    - id: queries
+      title: { ar: الاستعلامات, en: Queries }
+      lessons:
+        - { id: joins, status: planned, title: { ar: الربط JOIN, en: JOIN } }
+        - { id: group-by, status: planned, title: { ar: التجميع GROUP BY, en: GROUP BY } }
+        - { id: window-functions, status: planned, title: { ar: دوال النافذة, en: Window Functions } }
+    - id: design
+      title: { ar: التصميم, en: Design }
+      lessons:
+        - { id: normalization, status: planned, title: { ar: التطبيع, en: Normalization } }
+        - { id: acid, status: planned, title: { ar: المعاملات و ACID, en: Transactions and ACID } }
+    - id: performance
+      title: { ar: الأداء, en: Performance }
+      lessons:
+        - { id: indexing, status: planned, title: { ar: الفهارس, en: Indexing } }
+        - { id: query-plan, status: planned, title: { ar: خطة التنفيذ, en: Query Plans } }
+
+- id: python
+  title: { ar: Python للبيانات, en: Python for Data }
+  units:
+    - id: basics
+      title: { ar: الأساسيات, en: Basics }
+      lessons:
+        - { id: collections, status: planned, title: { ar: list و dict و set, en: list, dict and set } }
+    - id: data
+      title: { ar: البيانات, en: Working with Data }
+      lessons:
+        - { id: pandas-basics, status: planned, title: { ar: أساسيات Pandas, en: Pandas Basics } }
+        - { id: file-formats, status: planned, title: { ar: صيغ الملفات, en: File Formats } }
+
+- id: system-design
+  title: { ar: تصميم الأنظمة, en: System Design }
+  units:
+    - id: basics
+      title: { ar: الأساسيات, en: Basics }
+      lessons:
+        - { id: caching, status: planned, title: { ar: التخزين المؤقت, en: Caching } }
+        - { id: message-queues, status: planned, title: { ar: طوابير الرسائل, en: Message Queues } }
+        - { id: partitioning-replication, status: planned, title: { ar: التقسيم والنسخ, en: Partitioning and Replication } }
+        - { id: cap, status: planned, title: { ar: نظرية CAP, en: CAP Theorem } }

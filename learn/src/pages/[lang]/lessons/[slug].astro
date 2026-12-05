@@ -1,97 +1,18 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import BubbleSortViz from '../../../components/BubbleSortViz.astro';
-import DijkstraViz from '../../../components/DijkstraViz.astro';
-import EtlViz from '../../../components/EtlViz.astro';
-import Inline from '../../../components/Inline.astro';
-import Section from '../../../components/Section.astro';
-import Sidebar from '../../../components/Sidebar.astro';
-import { LANGS, ui } from '../../../i18n/ui';
-import { getFullLesson, getLessons } from '../../../lib/lessons';
-import { READY } from '../../../lib/ready';
+import Redirect from '../../../layouts/Redirect.astro';
+import { LANGS } from '../../../i18n/ui';
+import { publishedLessons } from '../../../lib/lessons';
 import { href } from '../../../lib/url';
-import type { Lang } from '../../../lib/parse';
 
-export async function getStaticPaths() {
-  const paths = await Promise.all(
-    LANGS.map(async (lang) =>
-      (await getLessons(lang)).map((lesson) => ({ params: { lang, slug: lesson.slug }, props: { lesson } })),
-    ),
+export function getStaticPaths() {
+  // v1 lesson URLs (/learn/<lang>/lessons/<lesson>/) that were published before the restructure
+  const OLD = ['bubble-sort', 'dijkstra', 'etl'];
+  return LANGS.flatMap((lang) =>
+    OLD.map((slug) => {
+      const item = publishedLessons(lang).find((l) => l.lesson.id === slug)!;
+      return { params: { lang, slug }, props: { to: href(lang, `${item.track.id}/${slug}/`) } };
+    }),
   );
-  return paths.flat();
 }
-
-const lang = Astro.params.lang as Lang;
-const { lesson } = Astro.props;
-const t = ui[lang];
-const s = t.sections;
-const full = READY.includes(lesson.slug) ? await getFullLesson(lesson.slug, lang) : null;
-
-const lessons = await getLessons(lang);
-const at = lessons.findIndex((item) => item.slug === lesson.slug);
-const previous = lessons[at - 1];
-const next = lessons[at + 1];
-
-const toc = full
-  ? [
-      { id: 'idea', title: s.idea },
-      { id: 'how', title: s.how },
-      { id: 'viz', title: s.viz },
-      { id: 'complexity', title: s.complexity },
-      ...(full.when ? [{ id: 'when', title: s.when }] : []),
-      { id: 'quiz', title: s.quiz },
-    ]
-  : [];
-const number = (id: string) => toc.findIndex((item) => item.id === id) + 1;
 ---
-<Base lang={lang} path={`lessons/${lesson.slug}/`} title={`${lesson.title} | ${t.siteName}`} description={lesson.idea}>
-  <div class="with-sidebar">
-    <Sidebar lang={lang} current={lesson.slug} toc={toc} />
-    <article>
-      <header class="hero">
-        <p class="crumbs"><a href={href(lang, 'lessons/')}>{t.allLessons}</a> / {lesson.title}</p>
-        <h1>{lesson.title}</h1>
-        {!full && <p class="lead">{lesson.idea}</p>}
-        {!full && <p class="tag">{t.comingSoon}</p>}
-      </header>
-
-      {full && (
-        <Fragment>
-          <Section id="idea" number={number('idea')} title={s.idea}>
-            <p class="callout"><Inline text={full.idea} /></p>
-          </Section>
-          <Section id="how" number={number('how')} title={s.how}>
-            <ol class="steps">{full.steps.map((step) => <li><Inline text={step} /></li>)}</ol>
-            {full.compare && <p class="callout versus"><strong>{full.compare.title}:</strong> <Inline text={full.compare.text} /></p>}
-          </Section>
-          <Section id="viz" number={number('viz')} title={s.viz}>
-            {lesson.slug === 'bubble-sort' && <BubbleSortViz lang={lang} code={full.code} />}
-            {lesson.slug === 'dijkstra' && <DijkstraViz lang={lang} code={full.code} edges={full.edges} />}
-            {lesson.slug === 'etl' && <EtlViz lang={lang} code={full.code} />}
-          </Section>
-          <Section id="complexity" number={number('complexity')} title={s.complexity}>
-            <p><Inline text={full.complexity} /></p>
-          </Section>
-          {full.when && (
-            <Section id="when" number={number('when')} title={s.when}>
-              <p class="callout"><Inline text={full.when} /></p>
-            </Section>
-          )}
-          <Section id="quiz" number={number('quiz')} title={s.quiz}>
-            {full.quiz.map((item) => (
-              <div class="quiz">
-                <p><Inline text={item.question} /></p>
-                <details><summary>{s.answer}</summary><p><Inline text={item.answer} /></p></details>
-              </div>
-            ))}
-          </Section>
-        </Fragment>
-      )}
-
-      <nav class="pager">
-        {previous ? <a href={href(lang, `lessons/${previous.slug}/`)}><small>{t.previous}</small>{previous.title}</a> : <span />}
-        {next && <a class="forward" href={href(lang, `lessons/${next.slug}/`)}><small>{t.next}</small>{next.title}</a>}
-      </nav>
-    </article>
-  </div>
-</Base>
+<Redirect to={Astro.props.to} />

@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { dijkstraSteps, undirected } from '../src/lib/algorithms/dijkstra.ts';
-import { parseEdges, parseFullLesson } from '../src/lib/parse.ts';
+import { parseEdges } from '../src/lib/parse.ts';
+import { code, read } from './files.ts';
 
-const source = readFileSync(new URL('../content/02-dijkstra.md', import.meta.url), 'utf8');
+const source = read('algorithms/dijkstra/visualization.md');
 const steps = dijkstraSteps(undirected(parseEdges(source)), 'A', 'E');
 
 test('graph from the lesson file gives the stated distances and path', () => {
@@ -20,8 +20,8 @@ test('highlighted lines point at the matching Python code', () => {
     start: 'queue = [(0, start)]', pop: 'heappop', stale: 'continue', check: 'if new_d <',
     update: 'dist[neighbor] = new_d', push: 'heappush', done: 'return dist, prev',
   };
-  for (const lang of ['ar', 'en'] as const) {
-    const lines = parseFullLesson(source, lang).code.split('\n');
+  {
+    const lines = code('algorithms/dijkstra', 'dijkstra.py').split('\n');
     for (const step of steps) assert.ok(lines[step.line - 1].includes(expected[step.action]), step.action);
   }
   assert.ok(steps.some((s) => s.action === 'stale'));

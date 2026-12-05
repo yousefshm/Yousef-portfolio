@@ -1,25 +1,27 @@
 ---
 import { ui } from '../i18n/ui';
-import { getLessons } from '../lib/lessons';
+import { publishedLessons } from '../lib/lessons';
+import type { Track } from '../lib/curriculum';
 import { href } from '../lib/url';
 import type { Lang } from '../lib/parse';
 
 interface Props {
   lang: Lang;
+  track: Track;
   current: string;
   toc?: { id: string; title: string }[];
 }
 
-const { lang, current, toc = [] } = Astro.props;
+const { lang, track, current, toc = [] } = Astro.props;
 const t = ui[lang];
-const lessons = await getLessons(lang);
+const lessons = publishedLessons(lang, track.id);
 ---
 <aside class="sidebar">
   <details class="side-box" open>
-    <summary>{t.lessons}</summary>
+    <summary>{track.title[lang]}</summary>
     <ol>
       {lessons.map((lesson) => (
-        <li><a href={href(lang, `lessons/${lesson.slug}/`)} aria-current={lesson.slug === current ? 'page' : undefined}>{lesson.title}</a></li>
+        <li><a href={href(lang, `${track.id}/${lesson.lesson.id}/`)} aria-current={lesson.lesson.id === current ? 'page' : undefined}>{lesson.title}</a></li>
       ))}
     </ol>
   </details>

@@ -1,11 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { etlSteps, readRaw } from '../src/lib/algorithms/etl.ts';
-import { parseFullLesson } from '../src/lib/parse.ts';
+import { parseLessonText } from '../src/lib/parse.ts';
+import { code as readCode, read } from './files.ts';
 
-const source = readFileSync(new URL('../content/03-etl.md', import.meta.url), 'utf8');
-const { code } = parseFullLesson(source, 'en');
+const code = readCode('data-engineering/etl', 'etl.py');
 const steps = etlSteps(code);
 
 test('five raw rows give the result stated in the lesson file', () => {
@@ -28,7 +27,7 @@ test('every step points at a real line of code', () => {
 
 test('both languages have the when-to-use and comparison text', () => {
   for (const lang of ['ar', 'en'] as const) {
-    const lesson = parseFullLesson(source, lang);
-    assert.ok(lesson.when && lesson.compare);
+    const lesson = parseLessonText(read(`data-engineering/etl/${lang}.md`), lang);
+    assert.ok(lesson.when && lesson.extras.length === 1);
   }
 });
