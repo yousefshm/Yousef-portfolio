@@ -14,3 +14,4 @@ Worst case: `items = list(range(n))`, the target `n` is missing, and there are n
 Second part: step player for `binary_search` and `linear_search` side by side on the
 same sorted list of 16 items, highlighting the checked item and the Python line,
 so the reader sees one search halving the list while the other walks it.
+Input: `list(range(1, 17))` and the target `13`. Binary search finds it in 4 steps, linear search in 13.

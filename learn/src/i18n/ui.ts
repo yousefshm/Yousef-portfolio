@@ -54,6 +54,17 @@ export const ui = {
         check: 'انتهت الجولة. هل حدث تبديل؟', stop: 'لم يحدث تبديل، فنتوقف مبكراً.', done: 'القائمة مرتبة.',
       },
     },
+    bigO: {
+      growthTitle: 'كيف يكبر العمل', pick: 'اختر حجم المدخلات', logNote: 'عدد الخطوات في أسوأ حالة. الأعمدة بمقياس لوغاريتمي حتى يظهر الفرق كله.',
+      raceTitle: 'سباق البحث', target: 'الهدف', binary: 'البحث الثنائي', linear: 'البحث الخطي', steps: 'الخطوات',
+      checking: 'قيد الفحص', excluded: 'خارج البحث', found: 'وُجد', noscript: 'يحتاج الرسم التفاعلي إلى تفعيل JavaScript.',
+      actions: {
+        start: 'نبحث عن {target} في قائمة مرتبة من {count} عنصراً. يأخذ كل بحث خطوة واحدة في كل مرة.',
+        step: 'البحث الثنائي يفحص المنتصف {b}، والبحث الخطي يفحص {l}.',
+        binaryDone: 'البحث الثنائي وجد {target}. البحث الخطي ما زال يفحص {l}.',
+        done: 'وجد البحثان {target}. عدد خطوات البحث الثنائي: {b}، والبحث الخطي: {l}.',
+      },
+    },
     glossary: {
       title: 'المصطلحات', intro: 'كل المصطلحات الأساسية في الدروس المنشورة، بالعربية والإنجليزية، مع الدروس التي وردت فيها.',
       filter: 'ابحث عن مصطلح', usedIn: 'ورد في', none: 'لا يوجد مصطلح بهذا الاسم.',
@@ -133,6 +144,17 @@ export const ui = {
         start: 'Copy the list before sorting it.', pass: 'A new pass starts.', compare: 'Compare {a} and {b}.',
         swap: 'Swapped: now {a} then {b}.', mark: 'Remember that this pass made a swap.',
         check: 'The pass is over. Was there a swap?', stop: 'No swaps, so stop early.', done: 'The list is sorted.',
+      },
+    },
+    bigO: {
+      growthTitle: 'How the work grows', pick: 'Choose the input size', logNote: 'Worst-case steps. The bars use a log scale so the whole difference fits.',
+      raceTitle: 'Search race', target: 'Target', binary: 'Binary search', linear: 'Linear search', steps: 'Steps',
+      checking: 'Checking', excluded: 'Out of the search', found: 'Found', noscript: 'The visualization needs JavaScript.',
+      actions: {
+        start: 'Search for {target} in a sorted list of {count} items. Each search takes one step at a time.',
+        step: 'Binary search checks the middle, {b}. Linear search checks {l}.',
+        binaryDone: 'Binary search found {target}. Linear search is still checking {l}.',
+        done: 'Both searches found {target}. Binary search took {b} steps, linear search took {l}.',
       },
     },
     glossary: {

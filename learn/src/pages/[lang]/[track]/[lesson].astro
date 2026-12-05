@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import BigOViz from '../../../components/BigOViz.astro';
 import BubbleSortViz from '../../../components/BubbleSortViz.astro';
 import DijkstraViz from '../../../components/DijkstraViz.astro';
 import EtlViz from '../../../components/EtlViz.astro';
@@ -108,6 +109,7 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
         {full.extras.map((extra) => <p class="callout versus"><strong>{extra.title}:</strong> <Inline text={extra.text} /></p>)}
       </Section>
       <Section id="viz" number={number('viz')} title={s.viz}>
+        {id === 'big-o' && <BigOViz lang={lang} code={full.code} codeName={full.codeName} />}
         {id === 'bubble-sort' && <BubbleSortViz lang={lang} code={full.code} codeName={full.codeName} />}
         {id === 'dijkstra' && <DijkstraViz lang={lang} code={full.code} codeName={full.codeName} edges={parseEdges(full.visualization)} />}
         {id === 'etl' && <EtlViz lang={lang} code={full.code} codeName={full.codeName} />}

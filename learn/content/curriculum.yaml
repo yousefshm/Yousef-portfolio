@@ -10,7 +10,7 @@
     - id: basics
       title: { ar: الأساسيات, en: Basics }
       lessons:
-        - { id: big-o, status: planned, title: { ar: تحليل التعقيد, en: Big O Notation } }
+        - { id: big-o, status: published, level: beginner }
     - id: sorting
       title: { ar: الترتيب, en: Sorting }
       lessons:

@@ -318,3 +318,32 @@ button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .certs, .checks { margin: 0; padding-inline-start: 1.25rem; }
 .checks li + li, .certs li + li { margin-block-start: 0.35rem; }
 #about .about-cards p { max-width: none; }
+
+/* Big O: growth chart and search race */
+#big-o { display: grid; gap: 1rem; }
+#big-o .window-bar h3 { margin: 0; font-size: 1rem; }
+.sizes { display: flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; }
+.sizes button { padding-inline: 0.75rem; font-size: 0.875rem; }
+.sizes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+.growth-bars { list-style: none; margin: 0; padding: 1rem; display: grid; gap: 0.75rem; }
+.growth-bars li { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr 5.5rem; align-items: center; gap: 0.75rem; }
+.growth-label { display: flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: baseline; font-size: 0.875rem; }
+.growth-class { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.growth-track { height: 1.25rem; background: color-mix(in srgb, var(--muted) 14%, transparent); border-radius: 0.5rem 0.125rem; overflow: hidden; }
+.growth-bar { display: block; height: 100%; min-width: 0.25rem; background: var(--accent); border-radius: inherit; transition: width 0.4s ease; }
+.growth-value { font-family: 'JetBrains Mono', monospace; text-align: end; font-size: 0.875rem; }
+@media (max-width: 40rem) {
+  .growth-bars li { grid-template-columns: 1fr auto; }
+  .growth-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .growth-bar { transition: none; } }
+.lane { padding: 0.75rem 0.75rem 0; }
+.lane-head { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.4rem; }
+.cells { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 0.25rem; }
+.cells li { display: grid; justify-items: center; padding: 0.3rem 0 0.15rem; border: 2px solid color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 0.4rem 0.1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+.cells .mark { min-height: 1.1rem; font-weight: 700; }
+.cells li.compare { border: 2px dashed var(--compare); background: color-mix(in srgb, var(--compare) 18%, transparent); }
+.cells li.out { opacity: 0.35; }
+.cells li.found { border: 3px solid var(--sorted); background: color-mix(in srgb, var(--sorted) 18%, transparent); }
+.key.out { background: var(--muted); }
+@media (max-width: 40rem) { .cells { grid-template-columns: repeat(8, minmax(0, 1fr)); } }

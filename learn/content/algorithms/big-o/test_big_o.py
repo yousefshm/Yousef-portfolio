@@ -25,4 +25,8 @@ for n, expected in EXPECTED.items():
         has_duplicate(items)[1],
     )
     assert steps == expected, (n, steps)
+# the search race in visualization.md
+race = list(range(1, 17))
+assert binary_search(race, 13) == (True, 4)
+assert linear_search(race, 13) == (True, 13)
 print("big_o ok")

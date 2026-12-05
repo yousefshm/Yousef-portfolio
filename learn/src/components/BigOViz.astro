@@ -1,0 +1,124 @@
+---
+import Player from './Player.astro';
+import CodePanel from './CodePanel.astro';
+import { ui } from '../i18n/ui';
+import { GROWTH_CLASSES, GROWTH_FUNCTIONS, worstCaseSteps } from '../lib/algorithms/bigO';
+import type { Lang } from '../lib/parse';
+
+const { lang, code, codeName } = Astro.props as { lang: Lang; code: string; codeName: string };
+const t = ui[lang].bigO;
+// inputs from the lesson's visualization.md
+const sizes = [10, 100, 1000];
+const growth = Object.fromEntries(sizes.map((n) => [n, worstCaseSteps(n)]));
+const shown = 1000;
+const max = Math.max(...Object.values(growth).flat());
+const width = (steps: number) => `${(Math.log10(steps + 1) / Math.log10(max + 1)) * 100}%`;
+const race = { items: Array.from({ length: 16 }, (_, i) => i + 1), target: 13 };
+const format = (n: number) => n.toLocaleString('en-US');
+---
+<div id="big-o" data-growth={JSON.stringify(growth)} data-max={max} data-race={JSON.stringify(race)} data-code={code} data-text={JSON.stringify(t)}>
+  <section class="window stage growth" aria-labelledby="growth-title">
+    <div class="window-bar">
+      <h3 id="growth-title">{t.growthTitle}</h3>
+      <div class="sizes" dir="ltr" role="group" aria-label={t.pick}>
+        <span aria-hidden="true">n =</span>
+        {sizes.map((n) => <button type="button" data-n={n} aria-pressed={String(n === shown)}>{format(n)}</button>)}
+      </div>
+    </div>
+    <ul class="growth-bars" dir="ltr">
+      {GROWTH_FUNCTIONS.map((name, i) => (
+        <li>
+          <span class="growth-label" dir="ltr"><code>{name}</code> <span class="growth-class">{GROWTH_CLASSES[i]}</span></span>
+          <span class="growth-track"><span class="growth-bar" style={`width:${width(growth[shown][i])}`}></span></span>
+          <span class="growth-value" dir="ltr" data-steps={i}>{format(growth[shown][i])}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{t.logNote}</p>
+  </section>
+
+  <div class="viz">
+    <section class="window stage race" aria-labelledby="race-title">
+      <div class="window-bar">
+        <h3 id="race-title">{t.raceTitle}</h3>
+        <span class="counters">{t.target}: <strong dir="ltr">{race.target}</strong></span>
+      </div>
+      {(['binary', 'linear'] as const).map((kind) => (
+        <div class="lane" data-lane={kind}>
+          <p class="lane-head"><strong>{t[kind]}</strong> <span class="counters">{t.steps}: <strong data-count={kind}>0</strong></span></p>
+          <ol class="cells" dir="ltr">{race.items.map((value) => <li><span class="value">{value}</span><span class="mark"></span></li>)}</ol>
+        </div>
+      ))}
+      <ul class="legend">
+        <li><span class="key compare">?</span> {t.checking}</li>
+        <li><span class="key out">·</span> {t.excluded}</li>
+        <li><span class="key sorted">✓</span> {t.found}</li>
+      </ul>
+      <p class="status" aria-live="polite"></p>
+      <Player lang={lang} />
+    </section>
+    <noscript><p>{t.noscript}</p></noscript>
+    <CodePanel code={code} filename={codeName} />
+  </div>
+</div>
+
+<script>
+  import { searchRaceSteps, type SearchState } from '../lib/algorithms/bigO';
+  import { createPlayer } from '../lib/player';
+
+  const root = document.getElementById('big-o');
+  if (root) {
+    const text = JSON.parse(root.dataset.text!);
+    // isolate numbers so they keep their order inside right-to-left text
+    const iso = (n: number) => `⁦${n.toLocaleString('en-US')}⁩`;
+
+    // growth chart: switch n
+    const growth: Record<string, number[]> = JSON.parse(root.dataset.growth!);
+    const max = Number(root.dataset.max);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.sizes button')];
+    const bars = [...root.querySelectorAll<HTMLElement>('.growth-bar')];
+    const values = [...root.querySelectorAll<HTMLElement>('.growth-value')];
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const steps = growth[button.dataset.n!];
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      steps.forEach((value, i) => {
+        bars[i].style.width = `${(Math.log10(value + 1) / Math.log10(max + 1)) * 100}%`;
+        values[i].textContent = value.toLocaleString('en-US');
+      });
+    }));
+
+    // search race: step player
+    const race = JSON.parse(root.dataset.race!) as { items: number[]; target: number };
+    const steps = searchRaceSteps(race.items, race.target, root.dataset.code!);
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
+    const status = root.querySelector<HTMLElement>('.race .status')!;
+    const lane = (kind: string) => [...root.querySelectorAll<HTMLElement>(`[data-lane="${kind}"] .cells li`)];
+    const lanes = { binary: lane('binary'), linear: lane('linear') };
+
+    const paint = (cells: HTMLElement[], state: SearchState, kind: 'binary' | 'linear') => {
+      cells.forEach((cell, i) => {
+        let mark = '';
+        if (i === state.checking) mark = state.found ? 'found' : 'compare';
+        else if (kind === 'binary' ? i < state.low || i > state.high : i < state.low) mark = 'out';
+        cell.className = mark;
+        cell.querySelector('.mark')!.textContent = { compare: '?', out: '·', found: '✓' }[mark] ?? '';
+      });
+      root.querySelector(`[data-count="${kind}"]`)!.textContent = String(state.steps);
+    };
+
+    createPlayer(root.querySelector('.race')!, steps.length, (index) => {
+      const step = steps[index];
+      paint(lanes.binary, step.binary, 'binary');
+      paint(lanes.linear, step.linear, 'linear');
+      const current = [step.binary.line, step.linear.line];
+      lines.forEach((line) => line.classList.toggle('current', current.includes(Number(line.dataset.line))));
+      const { binary, linear } = step;
+      const key = step.action === 'start' ? 'start' : linear.found ? 'done' : binary.found ? 'binaryDone' : 'step';
+      status.textContent = text.actions[key]
+        .replace(/\{target\}/g, iso(race.target))
+        .replace('{count}', iso(race.items.length))
+        .replace('{b}', iso(key === 'done' ? binary.steps : race.items[binary.checking ?? 0]))
+        .replace('{l}', iso(key === 'done' ? linear.steps : race.items[linear.checking ?? 0]));
+    });
+  }
+</script>
