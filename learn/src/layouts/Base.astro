@@ -16,7 +16,11 @@ const { lang, path = '', title, description } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
 const menu = tracks.map((track) => trackMap(lang, track.id));
-const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
+const pages = [
+  { path: 'interview/', title: t.interview.title },
+  { path: 'glossary/', title: t.glossary.title },
+];
+const absolute =(l: Lang) => new URL(href(l, path), Astro.site).href;
 ---
 <!doctype html>
 <html lang={lang} dir={t.dir}>
@@ -52,12 +56,18 @@ const absolute = (l: Lang) => new URL(href(l, path), Astro.site).href;
             ))}
           </ul>
         </details>
-        <a href="/">{t.portfolio}</a>
+        {pages.map((page) => (
+          <a href={href(lang, page.path)} aria-current={path === page.path ? 'page' : undefined}>{page.title}</a>
+        ))}
         <a href={href(other, path)} lang={other} hreflang={other}>{t.switchTo}</a>
-        <button id="theme" type="button" aria-label={t.theme}>◐</button>
       </nav>
+      <button id="theme" type="button" aria-label={t.theme}>◐</button>
     </header>
     <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <a href="/">{t.portfolio}</a>
+      <a href="https://github.com/yousefshm/Yousef-portfolio" rel="noopener">{t.source}</a>
+    </footer>
     <script>
       // close the tracks menu on outside click or Escape
       const tracksMenu = document.querySelector<HTMLDetailsElement>('.tracks-menu');

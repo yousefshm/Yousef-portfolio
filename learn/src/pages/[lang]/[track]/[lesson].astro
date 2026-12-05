@@ -7,7 +7,7 @@ import Inline from '../../../components/Inline.astro';
 import Section from '../../../components/Section.astro';
 import Sidebar from '../../../components/Sidebar.astro';
 import { LANGS, ui } from '../../../i18n/ui';
-import { getLesson, publishedLessons } from '../../../lib/lessons';
+import { getLesson, publishedLessons, termKeys } from '../../../lib/lessons';
 import { parseEdges, type Lang } from '../../../lib/parse';
 import { href } from '../../../lib/url';
 
@@ -24,6 +24,7 @@ const id = item.lesson.id;
 const t = ui[lang];
 const s = t.sections;
 const full = getLesson(track.id, id, lang);
+const keys = termKeys(track.id, id);
 const path = `${track.id}/${id}/`;
 
 const siblings = publishedLessons(lang, track.id);
@@ -63,8 +64,8 @@ const number = (section: string) => toc.findIndex((entry) => entry.id === sectio
       </Section>
       <Section id="terms" number={number('terms')} title={s.terms}>
         <dl class="terms">
-          {full.terms.map((item) => (
-            <div><dt>{item.term}</dt><dd><Inline text={item.definition} /></dd></div>
+          {full.terms.map((item, i) => (
+            <div><dt><a href={href(lang, `glossary/#${keys[i]}`)}>{item.term}</a></dt><dd><Inline text={item.definition} /></dd></div>
           ))}
         </dl>
       </Section>

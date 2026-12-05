@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Inline from '../../components/Inline.astro';
+import { LANGS, ui } from '../../i18n/ui';
+import { getLesson, publishedLessons, tracks } from '../../lib/lessons';
+import { href } from '../../lib/url';
+import type { Lang } from '../../lib/parse';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const groups = tracks
+  .map((track) => ({
+    track,
+    lessons: publishedLessons(lang, track.id).map((item) => ({ item, full: getLesson(track.id, item.lesson.id, lang) })),
+  }))
+  .filter((group) => group.lessons.length > 0);
+---
+<Base lang={lang} path="interview/" title={`${t.interview.title} | ${t.siteName}`} description={t.interview.intro}>
+  <header class="hero">
+    <h1>{t.interview.title}</h1>
+    <p class="lead">{t.interview.intro}</p>
+  </header>
+  {groups.map(({ track, lessons }) => (
+    <section class="review-track" aria-labelledby={`track-${track.id}`}>
+      <h2 id={`track-${track.id}`}>{track.title[lang]}</h2>
+      {lessons.map(({ item, full }) => (
+        <article class="panel review" id={item.lesson.id}>
+          <h3>
+            {full.title}
+            <span class="tag">{t.levels[item.lesson.level as keyof typeof t.levels]}</span>
+          </h3>
+          <ul class="summary">{full.summary.map((point) => <li><Inline text={point} /></li>)}</ul>
+          <h4>{t.interview.questions}</h4>
+          {full.quiz.map((q) => (
+            <div class="quiz">
+              <p><Inline text={q.question} /></p>
+              <details><summary>{t.sections.answer}</summary><p><Inline text={q.answer} /></p></details>
+            </div>
+          ))}
+          <p class="review-link"><a href={href(lang, `${track.id}/${item.lesson.id}/`)}>{t.interview.open}: {full.title}</a></p>
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>

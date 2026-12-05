@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Inline from '../../components/Inline.astro';
+import { LANGS, ui } from '../../i18n/ui';
+import { glossary, publishedLessons } from '../../lib/lessons';
+import { href } from '../../lib/url';
+import type { Lang } from '../../lib/parse';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const titles = new Map(publishedLessons(lang).map((item) => [item.lesson.id, item.title]));
+const name = (entry: ReturnType<typeof glossary>[number]) => (lang === 'ar' ? entry.ar.name : entry.en.name);
+const separator = lang === 'ar' ? '، ' : ', ';
+const entries = glossary().sort((a, b) => name(a).localeCompare(name(b), lang));
+---
+<Base lang={lang} path="glossary/" title={`${t.glossary.title} | ${t.siteName}`} description={t.glossary.intro}>
+  <header class="hero">
+    <h1>{t.glossary.title}</h1>
+    <p class="lead">{t.glossary.intro}</p>
+  </header>
+  <div class="term-search" hidden>
+    <label for="term-filter">{t.glossary.filter}</label>
+    <input id="term-filter" type="search" autocomplete="off" />
+  </div>
+  <p class="term-none" hidden>{t.glossary.none}</p>
+  <div class="term-list">
+    {entries.map((entry) => (
+      <article
+        class="term-card"
+        id={entry.key}
+        data-search={[entry.ar.name, entry.en.name].join(' ').toLowerCase()}
+      >
+        <h2>
+          {name(entry)}
+          {lang === 'ar' && <span class="term-en" lang="en" dir="ltr">{entry.ar.english}</span>}
+        </h2>
+        <p><Inline text={lang === 'ar' ? entry.ar.definition : entry.en.definition} /></p>
+        <p class="used-in">
+          {t.glossary.usedIn}:{' '}
+          {entry.lessons.map(({ track, lesson }, i) => (
+            <>{i > 0 && separator}<a href={href(lang, `${track.id}/${lesson.id}/`)}>{titles.get(lesson.id)}</a></>
+          ))}
+        </p>
+      </article>
+    ))}
+  </div>
+</Base>
+<script>
+  const box = document.querySelector<HTMLElement>('.term-search');
+  const input = document.querySelector<HTMLInputElement>('#term-filter');
+  const none = document.querySelector<HTMLElement>('.term-none');
+  const cards = [...document.querySelectorAll<HTMLElement>('.term-card')];
+  if (box && input && none) {
+    box.hidden = false;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        card.hidden = !card.dataset.search!.includes(query);
+        if (!card.hidden) shown++;
+      }
+      none.hidden = shown > 0;
+    });
+  }
+</script>

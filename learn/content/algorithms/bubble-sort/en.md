@@ -30,7 +30,7 @@ Compare each pair of neighbors and swap them if they are in the wrong order. Aft
 
 ## Complexity
 
-Best O(n) (already sorted, thanks to early exit), average and worst O(n²), extra space O(1). Stable.
+Best O(n) (already sorted, thanks to early exit), average and worst O(n²), extra space O(n) in this code because it copies the list, or O(1) when sorting the list itself. Stable.
 
 ## When to use
 

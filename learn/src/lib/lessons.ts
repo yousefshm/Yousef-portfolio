@@ -1,5 +1,6 @@
 import curriculumText from '../../content/curriculum.yaml?raw';
 import { parseCurriculum, placeAll, type Placed } from './curriculum';
+import { buildGlossary, termKey } from './glossary';
 import { parseLessonText, type Lang } from './parse';
 
 // every file in content/<track>/<lesson>/, read as text at build time
@@ -39,6 +40,23 @@ export function getLesson(trackId: string, lessonId: string, lang: Lang) {
     codeName,
     visualization: read('visualization.md') ?? '',
   };
+}
+
+/** Every key term of the published lessons, both languages paired. */
+export function glossary() {
+  return buildGlossary(
+    placeAll(tracks)
+      .filter(({ lesson }) => lesson.status === 'published')
+      .map((placed) => {
+        const { read } = lessonFiles(placed.track.id, placed.lesson.id);
+        return { placed, ar: parseLessonText(read('ar.md'), 'ar').terms, en: parseLessonText(read('en.md'), 'en').terms };
+      }),
+  );
+}
+
+/** Glossary anchors for a lesson's key terms, in the order they appear. */
+export function termKeys(trackId: string, lessonId: string) {
+  return parseLessonText(lessonFiles(trackId, lessonId).read('en.md'), 'en').terms.map((item) => termKey(item.term));
 }
 
 export interface MapLesson {

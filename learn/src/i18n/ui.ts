@@ -54,6 +54,15 @@ export const ui = {
         check: 'انتهت الجولة. هل حدث تبديل؟', stop: 'لم يحدث تبديل، فنتوقف مبكراً.', done: 'القائمة مرتبة.',
       },
     },
+    glossary: {
+      title: 'المصطلحات', intro: 'كل المصطلحات الأساسية في الدروس المنشورة، بالعربية والإنجليزية، مع الدروس التي وردت فيها.',
+      filter: 'ابحث عن مصطلح', usedIn: 'ورد في', none: 'لا يوجد مصطلح بهذا الاسم.',
+    },
+    interview: {
+      title: 'التحضير للمقابلات', intro: 'مراجعة سريعة لكل درس منشور: الملخص وأسئلة اختبر نفسك. افتح الدرس حين تحتاج التفاصيل.',
+      open: 'افتح الدرس', questions: 'أسئلة',
+    },
+    source: 'الكود المصدري على GitHub',
     theme: 'تبديل المظهر',
     portfolio: 'الموقع الشخصي',
     skip: 'انتقل إلى المحتوى',
@@ -109,6 +118,15 @@ export const ui = {
         check: 'The pass is over. Was there a swap?', stop: 'No swaps, so stop early.', done: 'The list is sorted.',
       },
     },
+    glossary: {
+      title: 'Glossary', intro: 'Every key term from the published lessons, in English and Arabic, with the lessons that use it.',
+      filter: 'Search for a term', usedIn: 'Used in', none: 'No term matches that search.',
+    },
+    interview: {
+      title: 'Interview prep', intro: 'A quick review of every published lesson: the summary and the check-yourself questions. Open the lesson when you need the details.',
+      open: 'Open lesson', questions: 'Questions',
+    },
+    source: 'Source code on GitHub',
     theme: 'Toggle theme',
     portfolio: 'Portfolio',
     skip: 'Skip to content',
