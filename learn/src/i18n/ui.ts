@@ -63,7 +63,7 @@ export const ui = {
       open: 'افتح الدرس', questions: 'أسئلة',
     },
     author: {
-      title: 'عن الكاتب', role: 'مهندس بيانات ومحلل بيانات في الرياض.', certificates: 'الشهادات', portfolio: 'الموقع الشخصي والسيرة الذاتية',
+      title: 'عن الكاتب', role: 'مهندس بيانات ومحلل بيانات في الرياض.', certificates: 'الشهادات', inProgress: 'قيد التقدم', portfolio: 'الموقع الشخصي والسيرة الذاتية',
     },
     verify: {
       title: 'كيف نتحقق من الدقة',
@@ -144,7 +144,7 @@ export const ui = {
       open: 'Open lesson', questions: 'Questions',
     },
     author: {
-      title: 'About the author', role: 'Data engineer and data analyst in Riyadh.', certificates: 'Certificates', portfolio: 'Portfolio and CV',
+      title: 'About the author', role: 'Data engineer and data analyst in Riyadh.', certificates: 'Certificates', inProgress: 'In progress', portfolio: 'Portfolio and CV',
     },
     verify: {
       title: 'How accuracy is checked',
